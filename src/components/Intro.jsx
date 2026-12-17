@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useApp } from "../AppContext.js";
 import { cx } from "./ui.jsx";
 
 // Each quadrant flies in from its own corner; the ق dots drop in last.
@@ -18,6 +19,7 @@ function shouldShow() {
 
 /** Opening animation on the home page: the four logo quadrants assemble into the logo, then the screen fades away. */
 export default function Intro() {
+  const { tr } = useApp();
   const [show, setShow] = useState(shouldShow);
   const [loaded, setLoaded] = useState(0);
   const ready = loaded >= PIECES.length + 1;
@@ -73,7 +75,7 @@ export default function Intro() {
           />
         </div>
         <p className={cx("mt-6 text-xl font-bold text-navy opacity-0", ready && "animate-tagline-in")}>
-          هويتان، وبينهما <span className="text-terracotta">قاف</span>
+          {tr("هويتان، وبينهما", "Two identities, bridged by")} <span className="text-terracotta">{tr("قاف", "Qaf")}</span>
         </p>
       </div>
       <button
@@ -81,7 +83,7 @@ export default function Intro() {
         onClick={close}
         className="absolute bottom-6 cursor-pointer rounded-brand-xs px-4 py-2 text-xs font-bold text-muted hover:bg-mint-soft"
       >
-        تخطَّ
+        {tr("تخطَّ", "Skip")}
       </button>
     </div>
   );

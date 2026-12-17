@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useApp } from "../AppContext.js";
 import { cx } from "./ui.jsx";
 
 // Each vision point owns one of the logo's four quadrants.
@@ -6,26 +7,38 @@ const PILLARS = [
   {
     piece: "palm",
     tint: "bg-[#d9eff1]",
-    title: "أصالة تنطلق من هويتك",
-    body: "نربط شخصية علامتك بعناصر ثقافية سعودية موثّقة، فتأتي حملاتك قريبة من الجمهور دون أن تفقد هويتها.",
+    title: { ar: "أصالة تنطلق من هويتك", en: "Authenticity rooted in your identity" },
+    body: {
+      ar: "نربط شخصية علامتك بعناصر ثقافية سعودية موثّقة، فتأتي حملاتك قريبة من الجمهور دون أن تفقد هويتها.",
+      en: "We link your brand's personality to documented Saudi cultural elements, so your campaigns feel close to your audience without losing who you are.",
+    },
   },
   {
     piece: "house",
     tint: "bg-[#fde3db]",
-    title: "ضمان الالتزام والسلامة الثقافية",
-    body: "وسيط موثوق يحمي العلامة التجارية من الأخطاء التسويقية ويحترم سياق الموروث.",
+    title: { ar: "ضمان الالتزام والسلامة الثقافية", en: "Compliance and cultural safety" },
+    body: {
+      ar: "وسيط موثوق يحمي العلامة التجارية من الأخطاء التسويقية ويحترم سياق الموروث.",
+      en: "A trusted go-between that protects your brand from marketing missteps and respects the context of heritage.",
+    },
   },
   {
     piece: "dunes",
     tint: "bg-[#fdebd0]",
-    title: "استمرارية الإلهام طوال العام",
-    body: "نتجاوز الموسمية المحدودة لنقدم محتوى مستداماً يعزز الارتباط بالجمهور.",
+    title: { ar: "استمرارية الإلهام طوال العام", en: "Inspiration all year round" },
+    body: {
+      ar: "نتجاوز الموسمية المحدودة لنقدم محتوى مستداماً يعزز الارتباط بالجمهور.",
+      en: "We go beyond short seasonal moments to offer lasting content that deepens your connection with your audience.",
+    },
   },
   {
     piece: "sea",
     tint: "bg-[#e0f6f9]",
-    title: "منصة ذكية متكاملة",
-    body: "تجمع بين تحليل الهوية، التحقق الثقافي، والتقويم التسويقي في مسار واحد.",
+    title: { ar: "منصة ذكية متكاملة", en: "One smart, integrated platform" },
+    body: {
+      ar: "تجمع بين تحليل الهوية، التحقق الثقافي، والتقويم التسويقي في مسار واحد.",
+      en: "Identity analysis, cultural checks and a marketing calendar, brought together in one flow.",
+    },
   },
 ];
 
@@ -42,6 +55,7 @@ const AUTO_MS = 3000;
 
 /** «رؤيتنا في نقاط»: the logo assembles beside the list, and the chosen point lights its quadrant. */
 export default function VisionPillars() {
+  const { pick } = useApp();
   const [current, setCurrent] = useState(0);
   const [auto, setAuto] = useState(true);
   const [played, setPlayed] = useState(false);
@@ -93,21 +107,21 @@ export default function VisionPillars() {
               onFocus={() => choose(i)}
               className={cx(
                 "grid w-full cursor-pointer grid-cols-[52px_1fr] items-center gap-3.5 rounded-brand-sm border px-4 py-3.5 text-start transition duration-300 ease-out-soft",
-                on ? "border-green bg-white shadow-card md:-translate-x-1.5" : "border-line bg-surface hover:border-[#bfe1e4]"
+                on ? "border-green bg-white shadow-card rtl:md:-translate-x-1.5 ltr:md:translate-x-1.5" : "border-line bg-surface hover:border-[#bfe1e4]"
               )}
             >
               <span className={cx("grid size-[52px] place-items-center rounded-brand-xs", p.tint)}>
                 <img src={`assets/images/logo-parts/crop/${p.piece}.svg`} alt="" className="h-[34px] w-auto" />
               </span>
               <span className="min-w-0">
-                <span className="block text-base font-bold text-navy">{p.title}</span>
+                <span className="block text-base font-bold text-navy">{pick(p.title)}</span>
                 <span
                   className={cx(
                     "block overflow-hidden text-sm leading-[1.85] text-muted transition-all duration-400",
                     on ? "mt-1 max-h-24 opacity-100" : "max-h-0 opacity-0"
                   )}
                 >
-                  {p.body}
+                  {pick(p.body)}
                 </span>
               </span>
             </button>

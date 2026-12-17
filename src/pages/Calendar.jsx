@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "../AppContext.js";
+import { LANGS } from "../i18n.js";
 import { KEYS, read, remove, write } from "../lib/storage.js";
 import { Band, Button, Eyebrow, Panel, PanelHead, WaveDivider, cx } from "../components/ui.jsx";
 import PageHero from "../components/PageHero.jsx";
 
 const STATUS = {
-  pending: { label: "قيد الانتظار", chip: "⏳ قيد الانتظار", tone: "bg-pending text-pending-fg", dot: "bg-terracotta" },
-  progress: { label: "جاري التفعيل", chip: "🔄 جاري التفعيل", tone: "bg-progress text-progress-fg", dot: "bg-green" },
-  success: { label: "مكتمل", chip: "✓ مكتمل بنجاح", tone: "bg-success text-success-fg", dot: "bg-[#4f9a72]" },
+  pending: { label: { ar: "قيد الانتظار", en: "Pending" }, chip: { ar: "⏳ قيد الانتظار", en: "⏳ Pending" }, tone: "bg-pending text-pending-fg", dot: "bg-terracotta" },
+  progress: { label: { ar: "جاري التفعيل", en: "In progress" }, chip: { ar: "🔄 جاري التفعيل", en: "🔄 In progress" }, tone: "bg-progress text-progress-fg", dot: "bg-green" },
+  success: { label: { ar: "مكتمل", en: "Completed" }, chip: { ar: "✓ مكتمل بنجاح", en: "✓ Completed" }, tone: "bg-success text-success-fg", dot: "bg-[#4f9a72]" },
 };
 
 const startOfToday = () => {
@@ -23,32 +24,85 @@ const addDays = (n) => {
 const sameDay = (a, b) => a.toDateString() === b.toDateString();
 const daysLeft = (d) => Math.round((d - startOfToday()) / 864e5);
 
-const fmtMonth = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", { month: "long", year: "numeric" });
-const fmtDay = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", { weekday: "long", day: "numeric", month: "long" });
-const DOWS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+// Date formatters per language (built once each, on first use).
+const FORMATTERS = {};
+const formatters = (lang) =>
+  (FORMATTERS[lang] ??= {
+    month: new Intl.DateTimeFormat(LANGS[lang].locale, { month: "long", year: "numeric" }),
+    day: new Intl.DateTimeFormat(LANGS[lang].locale, { weekday: "long", day: "numeric", month: "long" }),
+  });
+const DOWS = {
+  ar: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
+  en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+};
 
 // Demo events, placed relative to today so the calendar always has something nearby.
 const SEED_EVENTS = [
-  { id: 1, title: "موسم ورد الطائف والاستخلاص العطري", date: addDays(16), status: "pending", tag: "مؤكد رسمياً", note: "فرصة مثالية لعلامات التجميل والضيافة لربط المنتجات بالموروث المحلي." },
-  { id: 2, title: "موسم الحرف اليدوية والتراث العمراني", date: addDays(28), status: "pending", tag: "فرصة تسويقية", note: "مناسبة مقترحة لقطاع الديكور والأزياء لاستلهام الأنماط المعمارية الأصيلة." },
-  { id: 3, title: "موسم الرياض", date: addDays(6), status: "progress", tag: "تفعيل مستمر", note: "" },
-  { id: 4, title: "موسم التمور", date: addDays(-9), status: "success", tag: "تفعيل مكتمل", note: "" },
+  {
+    id: 1,
+    title: { ar: "موسم ورد الطائف والاستخلاص العطري", en: "Taif rose season and perfume distillation" },
+    date: addDays(16),
+    status: "pending",
+    tag: { ar: "مؤكد رسمياً", en: "Officially confirmed" },
+    note: { ar: "فرصة مثالية لعلامات التجميل والضيافة لربط المنتجات بالموروث المحلي.", en: "An ideal chance for beauty and hospitality brands to tie their products to local heritage." },
+  },
+  {
+    id: 2,
+    title: { ar: "موسم الحرف اليدوية والتراث العمراني", en: "Handicrafts and architectural heritage season" },
+    date: addDays(28),
+    status: "pending",
+    tag: { ar: "فرصة تسويقية", en: "Marketing opportunity" },
+    note: { ar: "مناسبة مقترحة لقطاع الديكور والأزياء لاستلهام الأنماط المعمارية الأصيلة.", en: "A suggested occasion for interiors and fashion to draw on authentic architectural patterns." },
+  },
+  { id: 3, title: { ar: "موسم الرياض", en: "Riyadh Season" }, date: addDays(6), status: "progress", tag: { ar: "تفعيل مستمر", en: "Ongoing activation" }, note: "" },
+  { id: 4, title: { ar: "موسم التمور", en: "Dates season" }, date: addDays(-9), status: "success", tag: { ar: "تفعيل مكتمل", en: "Activation completed" }, note: "" },
 ];
 
 const INSPIRATION = [
-  { type: "seasonal", tag: "موسمي", title: "موسم ورد الطائف", body: "الأقرب إلى مسار LUMA لأنه يربط المنتج بلغة نباتية ومكانية مباشرة دون مناسبة وطنية عامة.", year: "✓ تفعيل عام 2026" },
-  { type: "yearlong", tag: "طوال العام", title: "جلسة القهوة السعودية", body: "يناسب حملات حسية تربط الروائح والطقوس بالضيافة، لكنه أقل ارتباطاً بمجموعة الغطاء مقارنة بورد الطائف.", year: "✓ تفعيل عام 2025" },
-  { type: "seasonal", tag: "موسمي · التراث", title: "موسم التمور", body: "يفتح زاوية اللون والملمس والمنتج المحلي، ويناسب تطبيقات محددة أكثر من كونه محور حملة شاملة.", year: "✓ تفعيل عام 2025" },
-  { type: "yearlong", tag: "طوال العام · نهاية العام", title: "موسم الرياض", body: "مناسب لتفعيل محتوى معاصر أو pop-up، إذا بقيت قصة ورد الطائف هي الرابط الابتدائي.", year: "✓ تفعيل مستمر" },
+  {
+    type: "seasonal",
+    tag: { ar: "موسمي", en: "Seasonal" },
+    title: { ar: "موسم ورد الطائف", en: "Taif rose season" },
+    body: { ar: "الأقرب إلى مسار LUMA لأنه يربط المنتج بلغة نباتية ومكانية مباشرة دون مناسبة وطنية عامة.", en: "The closest fit for LUMA, as it ties the product directly to botanical and place-based language without relying on a general national occasion." },
+    year: { ar: "✓ تفعيل عام 2026", en: "✓ Activated in 2026" },
+  },
+  {
+    type: "yearlong",
+    tag: { ar: "طوال العام", en: "All year" },
+    title: { ar: "جلسة القهوة السعودية", en: "Saudi coffee gathering" },
+    body: { ar: "يناسب حملات حسية تربط الروائح والطقوس بالضيافة، لكنه أقل ارتباطاً بمجموعة الغطاء مقارنة بورد الطائف.", en: "Suits sensory campaigns that link scents and rituals to hospitality, but is less connected to the cover collection than the Taif rose." },
+    year: { ar: "✓ تفعيل عام 2025", en: "✓ Activated in 2025" },
+  },
+  {
+    type: "seasonal",
+    tag: { ar: "موسمي · التراث", en: "Seasonal · Heritage" },
+    title: { ar: "موسم التمور", en: "Dates season" },
+    body: { ar: "يفتح زاوية اللون والملمس والمنتج المحلي، ويناسب تطبيقات محددة أكثر من كونه محور حملة شاملة.", en: "Opens an angle on colour, texture and local produce, and suits specific uses better than being the core of a full campaign." },
+    year: { ar: "✓ تفعيل عام 2025", en: "✓ Activated in 2025" },
+  },
+  {
+    type: "yearlong",
+    tag: { ar: "طوال العام · نهاية العام", en: "All year · Year end" },
+    title: { ar: "موسم الرياض", en: "Riyadh Season" },
+    body: { ar: "مناسب لتفعيل محتوى معاصر أو pop-up، إذا بقيت قصة ورد الطائف هي الرابط الابتدائي.", en: "Good for contemporary content or a pop-up, as long as the Taif rose story remains the main thread." },
+    year: { ar: "✓ تفعيل مستمر", en: "✓ Ongoing activation" },
+  },
 ];
 
-const SUGGESTIONS = ["متى أبدأ التحضير لموسم الطائف؟", "اقترح فكرة طوال العام"];
+const SUGGESTIONS = [
+  { ar: "متى أبدأ التحضير لموسم الطائف؟", en: "When should I start preparing for the Taif season?" },
+  { ar: "اقترح فكرة طوال العام", en: "Suggest an all-year idea" },
+];
 
 // Mock responder – replace with a call to the AI endpoint.
+// Understands Arabic and English keywords; returns an { ar, en } pair so the reply follows the language switch.
 function mockReply(q) {
-  if (q.includes("طائف") || q.includes("ورد")) return "أقترح بدء التحضير قبل الموسم بثلاثة أسابيع: أسبوع للفكرة والهوية، وأسبوع للإنتاج، وأسبوع لإطلاق التشويق.";
-  if (q.includes("طوال") || q.includes("فكرة")) return "جرّب ربط علامتك بجلسة القهوة السعودية كمحتوى أسبوعي ثابت يبني الارتباط الثقافي خارج المواسم.";
-  return "سأحلل هوية علامتك وأقترح الموعد الأنسب. هل تفضّل حملة موسمية أم محتوى مستمر طوال العام؟";
+  const en = q.toLowerCase();
+  if (q.includes("طائف") || q.includes("ورد") || /\b(taif|roses?)\b/.test(en))
+    return { ar: "أقترح بدء التحضير قبل الموسم بثلاثة أسابيع: أسبوع للفكرة والهوية، وأسبوع للإنتاج، وأسبوع لإطلاق التشويق.", en: "I suggest starting three weeks before the season: one week for the concept and identity, one for production, and one for the teaser launch." };
+  if (q.includes("طوال") || q.includes("فكرة") || /\b(all[- ]year|year[- ]round|ideas?)\b/.test(en))
+    return { ar: "جرّب ربط علامتك بجلسة القهوة السعودية كمحتوى أسبوعي ثابت يبني الارتباط الثقافي خارج المواسم.", en: "Try linking your brand to the Saudi coffee gathering as a regular weekly feature that builds a cultural connection outside the seasons." };
+  return { ar: "سأحلل هوية علامتك وأقترح الموعد الأنسب. هل تفضّل حملة موسمية أم محتوى مستمر طوال العام؟", en: "I'll analyse your brand identity and suggest the best timing. Would you prefer a seasonal campaign or content that runs all year?" };
 }
 
 const chipBase = "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-brand-xs border border-transparent px-3.5 py-1.5 text-xs font-bold transition";
@@ -75,27 +129,29 @@ function CountUp({ to, ms = 900 }) {
 }
 
 function UpcomingCard({ event }) {
+  const { tr, pick } = useApp();
   const [sent, setSent] = useState(false);
   return (
     <div className={cx(box, "flex animate-row-in flex-wrap items-center gap-4 bg-surface p-5 transition duration-300 ease-out-soft hover:-translate-y-1 hover:border-[#bfe1e4] hover:shadow-hover")}>
       <span className="grid size-[72px] shrink-0 place-items-center rounded-brand-sm bg-navy text-white">
         <b className="text-[28px] leading-none"><CountUp to={daysLeft(event.date)} /></b>
-        <small className="text-[11px] text-sky">يومًا</small>
+        <small className="text-[11px] text-sky">{tr("يومًا", "days")}</small>
       </span>
       <div className="min-w-0 flex-[1_1_200px]">
-        <small className="text-xs font-bold text-terracotta">{event.tag}</small>
-        <h3 className="my-1 text-base">{event.title}</h3>
-        <p className="text-[13px] text-muted">{event.note}</p>
+        <small className="text-xs font-bold text-terracotta">{pick(event.tag)}</small>
+        <h3 className="my-1 text-base">{pick(event.title)}</h3>
+        <p className="text-[13px] text-muted">{pick(event.note)}</p>
       </div>
       <Button variant={sent ? "done" : "soft"} className="w-full sm:w-auto" disabled={sent} onClick={() => setSent(true)}>
-        {sent ? "تم إرسال المقترح" : "إرسال مقترح للحملة"}
+        {sent ? tr("تم إرسال المقترح", "Proposal sent") : tr("إرسال مقترح للحملة", "Send a campaign proposal")}
       </Button>
     </div>
   );
 }
 
 export default function Calendar() {
-  const { toast, account } = useApp();
+  const { toast, account, lang, tr, pick } = useApp();
+  const { month: fmtMonth, day: fmtDay } = formatters(lang);
   const [events, setEvents] = useState(() => [
     ...SEED_EVENTS,
     ...read(KEYS.calendarEvents, []).map((e) => ({ ...e, date: new Date(e.date) })),
@@ -110,7 +166,14 @@ export default function Calendar() {
   const [statuses, setStatuses] = useState(() => new Set(Object.keys(STATUS)));
   const [filter, setFilter] = useState("all");
   const [messages, setMessages] = useState([
-    { id: 0, who: "bot", text: `أهلاً ${account?.name || ""}! بناءً على هوية علامتك، أقترح بدء التحضير لموسم الطائف قبل 3 أسابيع لضمان التميز.` },
+    {
+      id: 0,
+      who: "bot",
+      text: {
+        ar: `أهلاً ${account?.name || ""}! بناءً على هوية علامتك، أقترح بدء التحضير لموسم الطائف قبل 3 أسابيع لضمان التميز.`,
+        en: `Hello ${account?.name || ""}! Based on your brand identity, I suggest preparing for the Taif season 3 weeks ahead so you stand out.`,
+      },
+    },
   ]);
   const [input, setInput] = useState("");
   const logRef = useRef(null);
@@ -132,15 +195,15 @@ export default function Calendar() {
       title: pending.title,
       date: selected,
       status: "pending",
-      tag: "حملة جديدة",
-      note: pending.timing || `حملة ${pending.brand} من اكتشاف الأفكار.`,
+      tag: { ar: "حملة جديدة", en: "New campaign" },
+      note: pending.timing || { ar: `حملة ${pending.brand} من اكتشاف الأفكار.`, en: `${pending.brand} campaign from Idea discovery.` },
     };
     const custom = [...read(KEYS.calendarEvents, []), { ...event, date: event.date.toISOString() }];
     write(KEYS.calendarEvents, custom);
     setEvents((list) => [...list, event]);
     remove(KEYS.calendarPending);
     setPending(null);
-    toast(`أُضيفت «${event.title}» إلى ${fmtDay.format(selected)}`);
+    toast(tr(`أُضيفت «${pick(event.title)}» إلى ${fmtDay.format(selected)}`, `Added “${pick(event.title)}” to ${fmtDay.format(selected)}`));
   };
 
   const ask = (raw) => {
@@ -172,20 +235,23 @@ export default function Calendar() {
     <>
       <PageHero
         piece="sea"
-        eyebrow="التخطيط والتفعيل الثقافي"
-        title="التقويم الذكي"
-        accent="للحملات المستدامة"
-        lead="خطّط لحملاتك الإعلانية برؤية استراتيجية مسبقة، وتتبع مواعيد التفعيل الثقافي لتتجاوز الموسمية المحدودة إلى إلهام مستمر طوال العام."
+        eyebrow={tr("التخطيط والتفعيل الثقافي", "Cultural planning and activation")}
+        title={tr("التقويم الذكي", "The smart calendar")}
+        accent={tr("للحملات المستدامة", "for lasting campaigns")}
+        lead={tr(
+          "خطّط لحملاتك الإعلانية برؤية استراتيجية مسبقة، وتتبع مواعيد التفعيل الثقافي لتتجاوز الموسمية المحدودة إلى إلهام مستمر طوال العام.",
+          "Plan your ad campaigns strategically ahead of time and track cultural activation dates, moving beyond short-lived seasons to inspiration all year round."
+        )}
       >
         {upcoming[0] && (
           <div className="inline-flex items-center gap-4 rounded-brand-sm bg-white/80 py-3 ps-3 pe-5 shadow-card backdrop-blur-sm">
             <span className="grid size-16 place-items-center rounded-brand-xs bg-navy text-white">
               <b className="text-2xl leading-none"><CountUp to={daysLeft(upcoming[0].date)} /></b>
-              <small className="text-[10px] text-sky">يومًا</small>
+              <small className="text-[10px] text-sky">{tr("يومًا", "days")}</small>
             </span>
             <span>
-              <small className="block text-xs font-bold text-terracotta">أقرب فرصة</small>
-              <strong className="text-navy">{upcoming[0].title}</strong>
+              <small className="block text-xs font-bold text-terracotta">{tr("أقرب فرصة", "Next opportunity")}</small>
+              <strong className="text-navy">{pick(upcoming[0].title)}</strong>
             </span>
           </div>
         )}
@@ -195,15 +261,15 @@ export default function Calendar() {
 
       {pending && (
         <Panel className="border-gold bg-[#fffaf0]" aria-labelledby="pending-title">
-          <Eyebrow>حملة بانتظار التخطيط</Eyebrow>
-          <h2 id="pending-title" className="mt-1 text-xl">{pending.title}</h2>
+          <Eyebrow>{tr("حملة بانتظار التخطيط", "Campaign awaiting planning")}</Eyebrow>
+          <h2 id="pending-title" className="mt-1 text-xl">{pick(pending.title)}</h2>
           <p className="mt-1 text-sm text-muted">
-            {pending.brand} · {pending.ideaTitle}
-            {pending.timing && <> · التوقيت المقترح: {pending.timing}</>}
+            {pending.brand} · {pick(pending.ideaTitle)}
+            {pending.timing && <> · {tr("التوقيت المقترح:", "Suggested timing:")} {pick(pending.timing)}</>}
           </p>
-          <p className="mt-3 text-[13px] text-muted">اختر اليوم المناسب من التقويم أدناه، ثم أضف الحملة إليه.</p>
+          <p className="mt-3 text-[13px] text-muted">{tr("اختر اليوم المناسب من التقويم أدناه، ثم أضف الحملة إليه.", "Pick a suitable day in the calendar below, then add the campaign to it.")}</p>
           <div className="mt-3 flex flex-wrap gap-2.5">
-            <Button onClick={addPendingToCalendar}>أضفها إلى {fmtDay.format(selected)}</Button>
+            <Button onClick={addPendingToCalendar}>{tr("أضفها إلى", "Add it to")} {fmtDay.format(selected)}</Button>
             <Button
               variant="ghost"
               onClick={() => {
@@ -211,13 +277,13 @@ export default function Calendar() {
                 setPending(null);
               }}
             >
-              تجاهل
+              {tr("تجاهل", "Dismiss")}
             </Button>
           </div>
         </Panel>
       )}
 
-        <PanelHead id="upcoming-title" eyebrow="لا تفوّت" title="مواعيد ومحطات قادمة" />
+        <PanelHead id="upcoming-title" eyebrow={tr("لا تفوّت", "Don't miss")} title={tr("مواعيد ومحطات قادمة", "Upcoming dates and milestones")} />
         <div className="grid gap-4 sm:grid-cols-2">
           {upcoming.map((e) => (
             <UpcomingCard key={e.id} event={e} />
@@ -229,9 +295,9 @@ export default function Calendar() {
       <Band aria-labelledby="cal-title" className="bg-[#fbf6ec]">
         <PanelHead
           id="cal-title"
-          title="خريطة الفعاليات والفرص التسويقية"
+          title={tr("خريطة الفعاليات والفرص التسويقية", "Map of events and marketing opportunities")}
           action={
-            <div className="flex flex-wrap gap-2" role="group" aria-label="تصفية حسب الحالة">
+            <div className="flex flex-wrap gap-2" role="group" aria-label={tr("تصفية حسب الحالة", "Filter by status")}>
               {Object.entries(STATUS).map(([key, s]) => {
                 const on = statuses.has(key);
                 return (
@@ -242,7 +308,7 @@ export default function Calendar() {
                     onClick={() => toggleStatus(key)}
                     className={cx(chipBase, on ? s.tone : "border-line bg-white opacity-50")}
                   >
-                    {s.chip}
+                    {pick(s.chip)}
                   </button>
                 );
               })}
@@ -253,12 +319,12 @@ export default function Calendar() {
         <div className="grid grid-cols-[minmax(0,1fr)] items-stretch gap-5 md:grid-cols-[minmax(0,1.9fr)_minmax(300px,1fr)]">
           <div className={cx(box, "p-[clamp(14px,2.5vw,20px)]")}>
             <div className="mb-3.5 flex items-center justify-between gap-2.5">
-              <button type="button" className="grid size-10 cursor-pointer place-items-center rounded-brand-xs border border-line bg-white transition-colors hover:border-green hover:bg-mint" aria-label="الشهر السابق" onClick={() => shiftMonth(-1)}>›</button>
+              <button type="button" className="grid size-10 cursor-pointer place-items-center rounded-brand-xs border border-line bg-white transition-colors hover:border-green hover:bg-mint" aria-label={tr("الشهر السابق", "Previous month")} onClick={() => shiftMonth(-1)}>{tr("›", "‹")}</button>
               <strong className="text-[15px] text-navy" id="month-label" aria-live="polite">{fmtMonth.format(view)}</strong>
-              <button type="button" className="grid size-10 cursor-pointer place-items-center rounded-brand-xs border border-line bg-white transition-colors hover:border-green hover:bg-mint" aria-label="الشهر التالي" onClick={() => shiftMonth(1)}>‹</button>
+              <button type="button" className="grid size-10 cursor-pointer place-items-center rounded-brand-xs border border-line bg-white transition-colors hover:border-green hover:bg-mint" aria-label={tr("الشهر التالي", "Next month")} onClick={() => shiftMonth(1)}>{tr("‹", "›")}</button>
             </div>
             <div className="grid grid-cols-7 gap-0.5 rounded-brand-sm border border-line bg-white p-1.5 sm:gap-1 sm:p-2.5" role="group" aria-labelledby="month-label">
-              {DOWS.map((d) => (
+              {DOWS[lang].map((d) => (
                 <div key={d} className="py-1.5 text-center text-[11px] font-bold text-muted" aria-hidden="true">{d.slice(0, 3)}</div>
               ))}
               {Array.from({ length: lead }, (_, i) => <span key={`b${i}`} />)}
@@ -271,7 +337,7 @@ export default function Calendar() {
                     key={i}
                     type="button"
                     aria-pressed={isSelected}
-                    aria-label={`${fmtDay.format(date)}${evs.length ? `، ${evs.length} فعالية` : ""}`}
+                    aria-label={`${fmtDay.format(date)}${evs.length ? tr(`، ${evs.length} فعالية`, `, ${evs.length} ${evs.length === 1 ? "event" : "events"}`) : ""}`}
                     onClick={() => setSelected(date)}
                     className={cx(
                       "flex aspect-[1/.9] min-w-0 cursor-pointer flex-col items-center justify-center gap-[3px] rounded-brand-xs border border-transparent text-[13px] font-semibold transition-colors hover:bg-mint-soft",
@@ -295,27 +361,27 @@ export default function Calendar() {
                 <ul className="grid gap-2">
                   {dayEvents.map((e) => (
                     <li key={e.id} className="flex flex-wrap items-center gap-2">
-                      <span className={cx(chipBase, "cursor-default", STATUS[e.status].tone)}>{STATUS[e.status].label}</span>
-                      <span>{e.title}</span>
+                      <span className={cx(chipBase, "cursor-default", STATUS[e.status].tone)}>{pick(STATUS[e.status].label)}</span>
+                      <span>{pick(e.title)}</span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-muted">لا توجد فعاليات في هذا اليوم. اسأل المساعد عن أفضل موعد لحملتك.</p>
+                <p className="text-muted">{tr("لا توجد فعاليات في هذا اليوم. اسأل المساعد عن أفضل موعد لحملتك.", "No events on this day. Ask the assistant for the best timing for your campaign.")}</p>
               )}
             </div>
           </div>
 
           <aside className={cx(box, "flex min-h-[380px] flex-col gap-3 p-[clamp(14px,2.5vw,20px)]")} aria-labelledby="chat-title">
             <div>
-              <small className="text-xs font-bold text-terracotta">مساعد التخطيط الذكي</small>
-              <h3 id="chat-title" className="mt-0.5 text-base">ما هو الوقت الأمثل لحملتك؟</h3>
+              <small className="text-xs font-bold text-terracotta">{tr("مساعد التخطيط الذكي", "Smart planning assistant")}</small>
+              <h3 id="chat-title" className="mt-0.5 text-base">{tr("ما هو الوقت الأمثل لحملتك؟", "What's the best time for your campaign?")}</h3>
             </div>
             <div
               ref={logRef}
               role="log"
               aria-live="polite"
-              aria-label="سجل المحادثة"
+              aria-label={tr("سجل المحادثة", "Conversation log")}
               className="flex max-h-[340px] min-h-[200px] flex-1 flex-col gap-2.5 overflow-y-auto scroll-smooth rounded-brand-sm border border-line bg-white p-3.5"
             >
               {messages.map((msg) => (
@@ -327,20 +393,20 @@ export default function Calendar() {
                   )}
                 >
                   {msg.typing ? (
-                    <span className="inline-flex items-center gap-1" aria-label="المساعد يكتب">
+                    <span className="inline-flex items-center gap-1" aria-label={tr("المساعد يكتب", "The assistant is typing")}>
                       {[0, 150, 300].map((delay) => (
                         <i key={delay} className="size-1.5 animate-blink rounded-full bg-green" style={{ animationDelay: `${delay}ms` }} />
                       ))}
                     </span>
                   ) : (
-                    msg.text
+                    pick(msg.text)
                   )}
                 </div>
               ))}
             </div>
             <div className="flex flex-wrap gap-1.5">
               {SUGGESTIONS.map((s) => (
-                <button key={s} type="button" className={filterChip(false)} onClick={() => ask(s)}>{s}</button>
+                <button key={s.ar} type="button" className={filterChip(false)} onClick={() => ask(pick(s))}>{pick(s)}</button>
               ))}
             </div>
             <form
@@ -353,18 +419,18 @@ export default function Calendar() {
                 setInput("");
               }}
             >
-              <label className="sr-only" htmlFor="chat-input">اسأل مساعد التقويم</label>
+              <label className="sr-only" htmlFor="chat-input">{tr("اسأل مساعد التقويم", "Ask the calendar assistant")}</label>
               <input
                 ref={inputRef}
                 id="chat-input"
                 type="text"
                 maxLength={300}
-                placeholder="اسأل مساعد التقويم..."
+                placeholder={tr("اسأل مساعد التقويم...", "Ask the calendar assistant...")}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 className="min-h-11 min-w-0 flex-1 rounded-brand-xs border border-line bg-white px-3 py-2 text-sm transition focus:border-green focus:ring-3 focus:ring-green/20 focus:outline-none"
               />
-              <Button type="submit">إرسال</Button>
+              <Button type="submit">{tr("إرسال", "Send")}</Button>
             </form>
           </aside>
         </div>
@@ -372,9 +438,13 @@ export default function Calendar() {
       <WaveDivider from="#fbf6ec" to="#ffffff" />
 
       <Band aria-labelledby="insp-title" className="bg-white">
-        <PanelHead id="insp-title" title="مكتبة الاستلهام" lead="استعرض قصص النجاح السابقة وكيف تم استثمار المواسم الثقافية بوعي واحترافية." />
-        <div className="mb-4.5 flex flex-wrap gap-2" role="group" aria-label="تصفية المكتبة">
-          {[["all", "الكل"], ["seasonal", "موسمي"], ["yearlong", "طوال العام"]].map(([key, label]) => (
+        <PanelHead
+          id="insp-title"
+          title={tr("مكتبة الاستلهام", "Inspiration library")}
+          lead={tr("استعرض قصص النجاح السابقة وكيف تم استثمار المواسم الثقافية بوعي واحترافية.", "Explore past success stories and how cultural seasons were used thoughtfully and professionally.")}
+        />
+        <div className="mb-4.5 flex flex-wrap gap-2" role="group" aria-label={tr("تصفية المكتبة", "Filter the library")}>
+          {[["all", tr("الكل", "All")], ["seasonal", tr("موسمي", "Seasonal")], ["yearlong", tr("طوال العام", "All year")]].map(([key, label]) => (
             <button key={key} type="button" aria-pressed={filter === key} className={filterChip(filter === key)} onClick={() => setFilter(key)}>
               {label}
             </button>
@@ -383,28 +453,28 @@ export default function Calendar() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {INSPIRATION.filter((c) => filter === "all" || c.type === filter).map((card) => (
             <article
-              key={card.title}
+              key={card.title.ar}
               className={cx(box, "flex flex-col justify-between gap-4 bg-surface p-5 transition duration-200 ease-out-soft focus-within:-translate-y-[3px] focus-within:border-green hover:-translate-y-[3px] hover:border-green hover:shadow-hover")}
             >
               <div>
                 <span className={cx("mb-2.5 inline-block rounded-brand-sm px-2.5 py-1 text-xs font-bold", card.type === "seasonal" ? STATUS.pending.tone : STATUS.progress.tone)}>
-                  {card.tag}
+                  {pick(card.tag)}
                 </span>
-                <h3 className="mb-2 text-[15px]">{card.title}</h3>
-                <p className="text-[13px] leading-[1.8] text-muted">{card.body}</p>
+                <h3 className="mb-2 text-[15px]">{pick(card.title)}</h3>
+                <p className="text-[13px] leading-[1.8] text-muted">{pick(card.body)}</p>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-bold text-success-fg">{card.year}</span>
+                <span className="font-bold text-success-fg">{pick(card.year)}</span>
                 <button
                   type="button"
                   className="min-h-11 cursor-pointer px-1 py-2 text-xs font-bold text-green-dark underline underline-offset-4 hover:text-navy"
                   onClick={() => {
-                    setInput(`كيف أستلهم من ${card.title}؟`);
+                    setInput(tr(`كيف أستلهم من ${card.title.ar}؟`, `How can I draw inspiration from ${card.title.en}?`));
                     formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
                     inputRef.current?.focus({ preventScroll: true });
                   }}
                 >
-                  اسأل المساعد
+                  {tr("اسأل المساعد", "Ask the assistant")}
                 </button>
               </div>
             </article>

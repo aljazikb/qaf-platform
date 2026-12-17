@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useApp } from "../AppContext.js";
 
 const cx = (...c) => c.filter(Boolean).join(" ");
 
@@ -41,30 +42,34 @@ function useInView() {
 
 /** Three-step journey: diamonds linked by a gold path that draws itself, cards rising in sequence. */
 export default function ServicesJourney({ steps }) {
+  const { tr, pick } = useApp();
   const [ref, inView] = useInView();
 
   return (
     <div ref={ref} data-inview={inView} className="group/svc relative">
       <div className="mb-12 text-center">
-        <h2 id="services-title" className="text-[clamp(20px,2.6vw,26px)] text-white">تعرّف على خدماتنا</h2>
+        <h2 id="services-title" className="text-[clamp(20px,2.6vw,26px)] text-white">{tr("تعرّف على خدماتنا", "Explore our services")}</h2>
         <span
           aria-hidden="true"
           className="mx-auto mt-2 block h-[3px] w-14 origin-center scale-x-0 rounded-full bg-gold transition-transform delay-200 duration-700 ease-out-soft group-data-[inview=true]/svc:scale-x-100 motion-reduce:scale-x-100"
         />
-        <p className="mt-3 text-sm text-[#c9d3dc]">ثلاث خطوات ذكية تأخذك من الهوية إلى الإلهام الثقافي المستدام</p>
+        <p className="mt-3 text-sm text-[#c9d3dc]">{tr("ثلاث خطوات ذكية تأخذك من الهوية إلى الإلهام الثقافي المستدام", "Three smart steps that take you from identity to lasting cultural inspiration")}</p>
       </div>
 
       <div className="relative mx-auto max-w-[980px]">
-        {/* Desktop path: spans from the first diamond's centre to the last, drawn right-to-left */}
+        {/* Desktop path: spans from the first diamond's centre to the last, drawn in reading direction (right-to-left in Arabic, left-to-right in English) */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-[16.6%] top-0 hidden h-0.5 md:block">
-          <span className="absolute inset-0 origin-right scale-x-0 bg-[repeating-linear-gradient(to_left,var(--color-gold)_0_10px,transparent_10px_18px)] opacity-60 transition-transform delay-300 duration-[1400ms] ease-out-soft group-data-[inview=true]/svc:scale-x-100 motion-reduce:scale-x-100" />
-          <span className="absolute top-1/2 size-2.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-gold opacity-0 shadow-[0_0_14px_4px_rgba(229,165,53,.55)] group-data-[inview=true]/svc:animate-travel motion-reduce:hidden" />
+          <span className="absolute inset-0 scale-x-0 rtl:origin-right rtl:bg-[repeating-linear-gradient(to_left,var(--color-gold)_0_10px,transparent_10px_18px)] ltr:origin-left ltr:bg-[repeating-linear-gradient(to_right,var(--color-gold)_0_10px,transparent_10px_18px)] opacity-60 transition-transform delay-300 duration-[1400ms] ease-out-soft group-data-[inview=true]/svc:scale-x-100 motion-reduce:scale-x-100" />
+          <span className="absolute top-1/2 size-2.5 -translate-y-1/2 rounded-full bg-gold opacity-0 shadow-[0_0_14px_4px_rgba(229,165,53,.55)] motion-reduce:hidden rtl:translate-x-1/2 rtl:group-data-[inview=true]/svc:animate-travel ltr:-translate-x-1/2 ltr:group-data-[inview=true]/svc:animate-travel-ltr" />
         </div>
 
         <ol className="grid gap-12 md:grid-cols-3 md:gap-6">
-        {steps.map(([title, body, page], i) => (
+        {steps.map(([rawTitle, rawBody, page], i) => {
+          const title = pick(rawTitle);
+          const body = pick(rawBody);
+          return (
           <li
-            key={title}
+            key={page}
             style={{ "--d": `${450 + i * 220}ms` }}
             className="relative translate-y-8 opacity-0 transition-[opacity,translate] delay-(--d) duration-700 ease-out-soft group-data-[inview=true]/svc:translate-y-0 group-data-[inview=true]/svc:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100
               after:absolute after:-bottom-10 after:left-1/2 after:h-8 after:w-0.5 after:-translate-x-1/2 after:bg-[repeating-linear-gradient(to_bottom,var(--color-gold)_0_6px,transparent_6px_11px)] after:opacity-50 last:after:hidden md:after:hidden"
@@ -76,15 +81,15 @@ export default function ServicesJourney({ steps }) {
               {/* Sheen sweeping across on hover */}
               <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/10 to-transparent transition-[left] duration-700 ease-out-soft group-hover:left-[150%]" />
               {/* Big outlined step number */}
-              <span aria-hidden="true" className="pointer-events-none absolute -bottom-4 -left-1 text-[88px] leading-none font-black text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,.08)] transition-[-webkit-text-stroke-color] duration-300 group-hover:[-webkit-text-stroke-color:rgba(229,165,53,.25)]">
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-4 -end-1 text-[88px] leading-none font-black text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,.08)] transition-[-webkit-text-stroke-color] duration-300 group-hover:[-webkit-text-stroke-color:rgba(229,165,53,.25)]">
                 {String(i + 1).padStart(2, "0")}
               </span>
 
               <h3 className="mb-2 text-[17px] text-white">{title}</h3>
               <p className="flex-1 text-sm leading-[1.85] text-[#d6dee6]">{body}</p>
               <span className="mt-4 inline-flex items-center justify-center gap-1.5 text-[13px] font-bold text-gold">
-                جرّبها
-                <span aria-hidden="true" className="transition-transform duration-300 ease-out-soft group-hover:-translate-x-1.5">←</span>
+                {tr("جرّبها", "Try it")}
+                <span aria-hidden="true" className="transition-transform duration-300 ease-out-soft rtl:group-hover:-translate-x-1.5 ltr:group-hover:translate-x-1.5">{tr("←", "→")}</span>
               </span>
             </a>
 
@@ -95,10 +100,11 @@ export default function ServicesJourney({ steps }) {
               <svg viewBox="0 0 24 24" className="relative size-6 fill-none stroke-navy stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]">
                 {ICONS[page]}
               </svg>
-              <span className="absolute -top-1.5 -right-2 grid size-5 place-items-center rounded-full bg-white text-[11px] font-black text-navy ring-2 ring-navy">{i + 1}</span>
+              <span className="absolute -top-1.5 -start-2 grid size-5 place-items-center rounded-full bg-white text-[11px] font-black text-navy ring-2 ring-navy">{i + 1}</span>
             </div>
           </li>
-        ))}
+          );
+        })}
         </ol>
       </div>
     </div>

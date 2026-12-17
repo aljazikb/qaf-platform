@@ -172,3 +172,13 @@
   body { background: #fff; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* LTR twin of `travel` (ServicesJourney): in English the glowing dot runs left-to-right along the path. */
+@theme {
+  --animate-travel-ltr: travel-ltr 4.5s cubic-bezier(.45, 0, .25, 1) 1.8s infinite;
+  @keyframes travel-ltr {
+    0% { left: 0; opacity: 0; }
+    8%, 88% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+  }
+}

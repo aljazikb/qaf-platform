@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>قاف | هويتان، وبينهما قاف</title>
   <meta name="description" content="قاف: منصة ذكية تربط هوية علامتك التجارية بالثقافة السعودية بوعي وأصالة.">
+  <script>
+    // Set the saved language before the first paint, so an English visit doesn't flash right-to-left.
+    try {
+      if (JSON.parse(localStorage.getItem("qaf_lang_v1")) === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+      }
+    } catch (e) {}
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/images/qaf-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

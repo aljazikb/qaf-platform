@@ -2,9 +2,53 @@ import { useState } from "react";
 import { useApp } from "../AppContext.js";
 import { Band, Button, Eyebrow, Select, cx, fieldInput, fieldLabel } from "../components/ui.jsx";
 
+// Sector ids are the Arabic names (stored with the account); only the label is translated.
 export const SECTORS = ["عطور وتجميل", "أزياء وإكسسوارات", "أغذية ومشروبات", "ضيافة وسياحة", "تجزئة", "تقنية", "فعاليات وترفيه", "أخرى"];
 
-const NEXT_LABEL = { ideas: "اكتشاف الأفكار", checker: "فحص المحتوى", calendar: "التقويم الذكي", account: "حسابك" };
+const SECTORS_EN = {
+  "عطور وتجميل": "Fragrance & beauty",
+  "أزياء وإكسسوارات": "Fashion & accessories",
+  "أغذية ومشروبات": "Food & beverage",
+  "ضيافة وسياحة": "Hospitality & tourism",
+  "تجزئة": "Retail",
+  "تقنية": "Technology",
+  "فعاليات وترفيه": "Events & entertainment",
+  "أخرى": "Other",
+};
+
+/** The label of a stored sector id in the given language (an unknown value passes through). */
+export const sectorLabel = (id, lang) => (lang === "en" ? SECTORS_EN[id] || id : id);
+
+/** The stored sector id for a label in either language. */
+export const sectorId = (label) => SECTORS.find((id) => id === label || SECTORS_EN[id] === label) || label;
+
+/** True when `text` is a sector's name in either language (e.g. a brand description that only repeats the sector). */
+export const isSectorName = (text) => !!text && SECTORS.some((id) => id === text || SECTORS_EN[id] === text);
+
+/** Sector picker that shows labels in the current language and reports the stable id. */
+export function SectorSelect({ value, onChange, className }) {
+  const { lang, tr } = useApp();
+  return (
+    <Select
+      label={tr("القطاع", "Sector")}
+      options={SECTORS.map((id) => sectorLabel(id, lang))}
+      value={sectorLabel(value, lang)}
+      onChange={(label) => onChange(sectorId(label))}
+      className={className}
+    />
+  );
+}
+
+/** Placeholder brand fields set at sign-up, before the company profile is filled in. */
+export const UNSET = { personality: { ar: "لم تُحدَّد بعد", en: "Not set yet" }, style: { ar: "لم يُحدَّد بعد", en: "Not set yet" } };
+export const isUnset = (text) => !text || text.startsWith("لم ") || text === UNSET.style.en;
+
+const NEXT_LABEL = {
+  ideas: { ar: "اكتشاف الأفكار", en: "Discover ideas" },
+  checker: { ar: "فحص المحتوى", en: "Content check" },
+  calendar: { ar: "التقويم الذكي", en: "Smart calendar" },
+  account: { ar: "حسابك", en: "your account" },
+};
 
 function Field({ label, ...props }) {
   return (
@@ -20,7 +64,7 @@ function Field({ label, ...props }) {
  * when nobody is signed in (`next` is then the page to continue to).
  */
 export default function Auth({ next }) {
-  const { page, navigate, account, setAccount, setBrand, signIn, toast } = useApp();
+  const { page, navigate, account, setAccount, setBrand, signIn, toast, lang, tr, pick } = useApp();
   const [mode, setMode] = useState(page === "signup" ? "signup" : "login");
   const [form, setForm] = useState({ name: "", email: account?.email || "", password: "", company: "", sector: SECTORS[0] });
   const [error, setError] = useState("");
@@ -35,11 +79,16 @@ export default function Auth({ next }) {
   const login = (e) => {
     e.preventDefault();
     if (!account || account.email.toLowerCase() !== form.email.trim().toLowerCase()) {
-      setError("ما لقينا حساب بهذا البريد على هذا الجهاز. تأكد من البريد أو أنشئ حسابًا جديدًا.");
+      setError(
+        tr(
+          "ما لقينا حساب بهذا البريد على هذا الجهاز. تأكد من البريد أو أنشئ حسابًا جديدًا.",
+          "We couldn't find an account with this email on this device. Check the email or create a new account."
+        )
+      );
       return;
     }
     signIn();
-    toast(`أهلًا ${account.name}`);
+    toast(tr(`أهلًا ${account.name}`, `Welcome back, ${account.name}`));
     if (!next) navigate("ideas");
   };
 
@@ -53,9 +102,9 @@ export default function Auth({ next }) {
       createdAt: new Date().toISOString(),
     };
     setAccount(created);
-    setBrand({ name: created.company, description: created.sector, personality: "لم تُحدَّد بعد", style: "لم يُحدَّد بعد" });
+    setBrand({ name: created.company, description: sectorLabel(created.sector, lang), personality: pick(UNSET.personality), style: pick(UNSET.style) });
     signIn();
-    toast("تم إنشاء حسابك. أكمل معلومات شركتك");
+    toast(tr("تم إنشاء حسابك. أكمل معلومات شركتك", "Your account is ready. Now complete your company details"));
     navigate("account");
   };
 
@@ -68,7 +117,8 @@ export default function Auth({ next }) {
         <div className="hidden min-h-[560px] flex-col items-center justify-center gap-8 border-s border-line bg-white p-10 text-center text-navy md:flex">
           <img src="assets/images/qaf-logo.svg" alt="" className="w-40" />
           <p className="text-[clamp(28px,3vw,38px)] leading-[1.3] font-bold">
-            هويتان، وبينهما <span className="text-terracotta">قاف</span>
+            {tr("هويتان، وبينهما ", "Two identities, bridged by ")}
+            <span className="text-terracotta">{tr("قاف", "Qaf")}</span>
           </p>
         </div>
 
@@ -76,20 +126,21 @@ export default function Auth({ next }) {
         <div className="grid content-center p-[clamp(24px,4vw,48px)]">
           {next && (
             <p className="mb-5 rounded-brand-xs bg-mint px-4 py-3 text-[13px] font-bold text-progress-fg">
-              سجّل دخولك للوصول إلى {NEXT_LABEL[next] || "هذه الصفحة"}.
+              {tr("سجّل دخولك للوصول إلى ", "Sign in to open ")}
+              {pick(NEXT_LABEL[next]) || tr("هذه الصفحة", "this page")}.
             </p>
           )}
-          <Eyebrow>{isSignup ? "ابدأ مع قاف" : "مرحبًا بعودتك"}</Eyebrow>
-          <h1 className="mt-1 mb-6 text-[clamp(26px,3vw,34px)] text-navy">{isSignup ? "إنشاء حساب" : "تسجيل الدخول"}</h1>
+          <Eyebrow>{isSignup ? tr("ابدأ مع قاف", "Get started with Qaf") : tr("مرحبًا بعودتك", "Welcome back")}</Eyebrow>
+          <h1 className="mt-1 mb-6 text-[clamp(26px,3vw,34px)] text-navy">{isSignup ? tr("إنشاء حساب", "Create an account") : tr("تسجيل الدخول", "Sign in")}</h1>
 
           <form className="grid gap-4" onSubmit={isSignup ? signup : login}>
-            {isSignup && <Field label="الاسم" required maxLength={60} autoComplete="name" value={form.name} onChange={set("name")} />}
-            <Field label="البريد الإلكتروني" type="email" dir="ltr" className={cx(fieldInput, "min-h-12 text-right")} required autoComplete="email" value={form.email} onChange={set("email")} />
+            {isSignup && <Field label={tr("الاسم", "Name")} required maxLength={60} autoComplete="name" value={form.name} onChange={set("name")} />}
+            <Field label={tr("البريد الإلكتروني", "Email")} type="email" dir="ltr" className={cx(fieldInput, "min-h-12 rtl:text-right ltr:text-left")} required autoComplete="email" value={form.email} onChange={set("email")} />
             <Field
-              label="كلمة المرور"
+              label={tr("كلمة المرور", "Password")}
               type="password"
               dir="ltr"
-              className={cx(fieldInput, "min-h-12 text-right")}
+              className={cx(fieldInput, "min-h-12 rtl:text-right ltr:text-left")}
               required
               minLength={8}
               autoComplete={isSignup ? "new-password" : "current-password"}
@@ -98,8 +149,8 @@ export default function Auth({ next }) {
             />
             {isSignup && (
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="اسم الشركة أو العلامة" required maxLength={80} autoComplete="organization" value={form.company} onChange={set("company")} />
-                <Select label="القطاع" options={SECTORS} value={form.sector} onChange={(sector) => setForm({ ...form, sector })} className="min-h-12" />
+                <Field label={tr("اسم الشركة أو العلامة", "Company or brand name")} required maxLength={80} autoComplete="organization" value={form.company} onChange={set("company")} />
+                <SectorSelect value={form.sector} onChange={(sector) => setForm({ ...form, sector })} className="min-h-12" />
               </div>
             )}
             {error && (
@@ -108,14 +159,14 @@ export default function Auth({ next }) {
               </p>
             )}
             <Button type="submit" size="lg" className="mt-1 min-h-[50px] text-[15px]">
-              {isSignup ? "إنشاء الحساب" : "تسجيل الدخول"}
+              {isSignup ? tr("إنشاء الحساب", "Create account") : tr("تسجيل الدخول", "Sign in")}
             </Button>
           </form>
 
           <p className="mt-5 border-t border-line pt-5 text-center text-sm text-muted">
-            {isSignup ? "عندك حساب؟ " : "ما عندك حساب؟ "}
+            {isSignup ? tr("عندك حساب؟ ", "Already have an account? ") : tr("ما عندك حساب؟ ", "Don't have an account? ")}
             <Button variant="ghost" className="min-h-0 border-0 bg-transparent p-0 text-sm text-green-dark underline-offset-4 hover:underline" onClick={() => switchTo(isSignup ? "login" : "signup")}>
-              {isSignup ? "تسجيل الدخول" : "أنشئ حسابًا"}
+              {isSignup ? tr("تسجيل الدخول", "Sign in") : tr("أنشئ حسابًا", "Create one")}
             </Button>
           </p>
         </div>

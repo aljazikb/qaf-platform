@@ -6,14 +6,16 @@ import { Band, Button, HeroTitle, PanelHead, WaveDivider, cx } from "../componen
 
 // Official logos (SVG) live in public/assets/images/partners/.
 const PARTNERS = [
-  { name: "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)", logo: "assets/images/partners/sdaia.svg", accent: "from-green to-sky" },
-  { name: "مركز المعلومات الوطني", logo: "assets/images/partners/nic.svg", accent: "from-green to-navy" },
-  { name: "مكتب إدارة البيانات الوطنية", logo: "assets/images/partners/ndmo.svg", accent: "from-navy to-green" },
-  { name: "وزارة الثقافة", logo: "assets/images/partners/moc.svg", accent: "from-terracotta to-gold" },
+  { name: { ar: "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)", en: "Saudi Data and AI Authority (SDAIA)" }, logo: "assets/images/partners/sdaia.svg", accent: "from-green to-sky" },
+  { name: { ar: "مركز المعلومات الوطني", en: "National Information Center" }, logo: "assets/images/partners/nic.svg", accent: "from-green to-navy" },
+  { name: { ar: "مكتب إدارة البيانات الوطنية", en: "National Data Management Office" }, logo: "assets/images/partners/ndmo.svg", accent: "from-navy to-green" },
+  { name: { ar: "وزارة الثقافة", en: "Ministry of Culture" }, logo: "assets/images/partners/moc.svg", accent: "from-terracotta to-gold" },
 ];
 
 // Logos rest in muted grayscale and bloom into full colour on hover, with a brand-tinted accent line.
-function PartnerCard({ name, logo, accent }) {
+function PartnerCard({ name: names, logo }) {
+  const { pick } = useApp();
+  const name = pick(names);
   return (
     <li className="group relative grid h-[120px] w-[230px] shrink-0 place-items-center overflow-hidden rounded-brand-sm border border-line bg-white px-6 transition duration-300 ease-out-soft hover:-translate-y-1 hover:border-transparent hover:shadow-hover">
       <img
@@ -29,7 +31,7 @@ function PartnerCard({ name, logo, accent }) {
 }
 
 export default function Home() {
-  const { navigate } = useApp();
+  const { navigate, tr } = useApp();
 
   return (
     <>
@@ -45,19 +47,22 @@ export default function Home() {
         inner="grid w-full justify-items-center pt-[calc(88px+clamp(40px,6vw,72px))] pb-[clamp(72px,8vw,110px)] text-center"
         edge={<WaveDivider from="transparent" to="#ffffff" className="absolute inset-x-0 bottom-0" />}
       >
-        <HeroTitle id="hero-title" accent="قاف" className="mt-0 mb-3.5">هويتان، وبينهما</HeroTitle>
+        <HeroTitle id="hero-title" accent={tr("قاف", "Qaf")} className="mt-0 mb-3.5">{tr("هويتان، وبينهما", "Two identities, bridged by")}</HeroTitle>
         <p className="max-w-[58ch] text-[17px] leading-[1.9] text-[#3d4757]">
-          نساعد الشركات والعلامات التجارية على توظيف التراث الثقافي السعودي في حملاتها الإعلانية والتسويقية بأفكار مبتكرة ومستدامة طوال العام.
+          {tr(
+            "نساعد الشركات والعلامات التجارية على توظيف التراث الثقافي السعودي في حملاتها الإعلانية والتسويقية بأفكار مبتكرة ومستدامة طوال العام.",
+            "We help companies and brands bring Saudi cultural heritage into their advertising and marketing campaigns, with fresh, sustainable ideas all year round."
+          )}
         </p>
         <div className="mt-6 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-          <Button size="lg" onClick={() => navigate("ideas")}>اكتشف أفكارًا لعلامتك</Button>
-          <Button size="lg" variant="ghost" onClick={() => navigate("checker")}>افحص تصميمك</Button>
+          <Button size="lg" onClick={() => navigate("ideas")}>{tr("اكتشف أفكارًا لعلامتك", "Discover ideas for your brand")}</Button>
+          <Button size="lg" variant="ghost" onClick={() => navigate("checker")}>{tr("افحص تصميمك", "Check your design")}</Button>
         </div>
       </Band>
 
       {/* Trust first: partner logos right under the hero */}
       <Band aria-labelledby="partners-title" className="bg-white">
-        <PanelHead id="partners-title" title="شركاء النجاح" lead="الجهات والمستفيدون الذين نعمل معهم." className="justify-center text-center" />
+        <PanelHead id="partners-title" title={tr("شركاء النجاح", "Our partners")} lead={tr("الجهات والمستفيدون الذين نعمل معهم.", "The organisations and beneficiaries we work with.")} className="justify-center text-center" />
         {/* Marquee: two identical copies slide by half the track width for a seamless loop */}
         <div dir="ltr" className="group/marquee -mx-2 overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
           <div className="flex w-max animate-marquee group-hover/marquee:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none">
@@ -67,7 +72,7 @@ export default function Home() {
                 aria-hidden={copy === 1 || undefined}
                 className={cx("flex gap-4 pe-4 motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:pe-0", copy === 1 && "motion-reduce:hidden")}
               >
-                {PARTNERS.map((p) => <PartnerCard key={p.name} {...p} />)}
+                {PARTNERS.map((p) => <PartnerCard key={p.logo} {...p} />)}
               </ul>
             ))}
           </div>
@@ -82,20 +87,22 @@ export default function Home() {
       >
         <ServicesFan />
         <div className="relative mt-5 text-center">
-          <Button size="lg" variant="gold" className="w-full sm:w-auto" onClick={() => navigate("ideas")}>ابدأ الآن</Button>
+          <Button size="lg" variant="gold" className="w-full sm:w-auto" onClick={() => navigate("ideas")}>{tr("ابدأ الآن", "Get started")}</Button>
         </div>
       </Band>
 
       <WaveDivider from="var(--color-navy)" to="#ffffff" />
 
       <Band aria-labelledby="why-title" className="bg-white">
-        <PanelHead id="why-title" title="لماذا تختار قاف؟" lead="نربطك بالثقافة.. بأمان وثقة" />
+        <PanelHead id="why-title" title={tr("لماذا تختار قاف؟", "Why choose Qaf?")} lead={tr("نربطك بالثقافة.. بأمان وثقة", "We connect you to culture, safely and with confidence")} />
         <WhyCompare />
       </Band>
       <WaveDivider from="#ffffff" to="#fbf6ec" flip />
 
       <Band aria-labelledby="pillars-title" className="overflow-hidden bg-[#fbf6ec]">
-        <PanelHead id="pillars-title" eyebrow="رؤيتنا" title="أربع ركائز تكتمل بها قاف" lead="كل ركيزة تمثّل ربعًا من شعارنا. اختر واحدة لتعرف أكثر." />
+        <PanelHead id="pillars-title" eyebrow={tr("رؤيتنا", "Our vision")}
+          title={tr("أربع ركائز تكتمل بها قاف", "Four pillars that make Qaf complete")}
+          lead={tr("كل ركيزة تمثّل ربعًا من شعارنا. اختر واحدة لتعرف أكثر.", "Each pillar is one quarter of our logo. Pick one to learn more.")} />
         <VisionPillars />
       </Band>
 
@@ -105,9 +112,9 @@ export default function Home() {
         inner="grid justify-items-center gap-3 pt-[clamp(80px,10vw,120px)] text-center"
         edge={<WaveDivider from="transparent" to="#fbf6ec" flip className="absolute inset-x-0 top-0 rotate-180" />}
       >
-        <h2 id="cta-title" className="text-[clamp(28px,4.2vw,46px)] leading-[1.3]">هل ترغب في أن تكون أحد شركائنا؟</h2>
-        <p className="max-w-[52ch] text-base text-muted sm:text-lg">انضم إلى منصة قاف وابدأ في إثراء حضورك الثقافي بأمان وثقة.</p>
-        <Button size="lg" className="mt-2 min-h-[52px] w-full px-8 text-base sm:w-auto" onClick={() => navigate("ideas")}>كن جزءاً منا</Button>
+        <h2 id="cta-title" className="text-[clamp(28px,4.2vw,46px)] leading-[1.3]">{tr("هل ترغب في أن تكون أحد شركائنا؟", "Would you like to become a partner?")}</h2>
+        <p className="max-w-[52ch] text-base text-muted sm:text-lg">{tr("انضم إلى منصة قاف وابدأ في إثراء حضورك الثقافي بأمان وثقة.", "Join Qaf and start enriching your cultural presence, safely and with confidence.")}</p>
+        <Button size="lg" className="mt-2 min-h-[52px] w-full px-8 text-base sm:w-auto" onClick={() => navigate("ideas")}>{tr("كن جزءاً منا", "Join us")}</Button>
       </Band>
     </>
   );

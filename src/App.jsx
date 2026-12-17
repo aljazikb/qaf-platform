@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AppContext } from "./AppContext.js";
-import { DEFAULT_BRAND, KEYS, read, write } from "./lib/storage.js";
+import { DEFAULT_BRAND, DEFAULT_BRAND_EN, KEYS, isDefaultBrand, read, write } from "./lib/storage.js";
+import { DEFAULT_LANG, LANGS, applyLang, pickLang } from "./i18n.js";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import BottomNav from "./components/BottomNav.jsx";
@@ -14,13 +15,13 @@ import Auth from "./pages/Auth.jsx";
 import Account from "./pages/Account.jsx";
 
 export const PAGES = {
-  home: { component: Home, title: "قاف | هويتان، وبينهما قاف" },
-  ideas: { component: Ideas, title: "قاف | اكتشاف الإلهام الثقافي", auth: true },
-  checker: { component: Checker, title: "قاف | فحص المحتوى", auth: true },
-  calendar: { component: Calendar, title: "قاف | التقويم الذكي", auth: true },
-  login: { component: Auth, title: "قاف | تسجيل الدخول" },
-  signup: { component: Auth, title: "قاف | إنشاء حساب" },
-  account: { component: Account, title: "قاف | حسابي", auth: true },
+  home: { component: Home, title: { ar: "قاف | هويتان، وبينهما قاف", en: "Qaf | Two identities, bridged by Qaf" } },
+  ideas: { component: Ideas, title: { ar: "قاف | اكتشاف الإلهام الثقافي", en: "Qaf | Discover cultural inspiration" }, auth: true },
+  checker: { component: Checker, title: { ar: "قاف | فحص المحتوى", en: "Qaf | Content check" }, auth: true },
+  calendar: { component: Calendar, title: { ar: "قاف | التقويم الذكي", en: "Qaf | Smart calendar" }, auth: true },
+  login: { component: Auth, title: { ar: "قاف | تسجيل الدخول", en: "Qaf | Sign in" } },
+  signup: { component: Auth, title: { ar: "قاف | إنشاء حساب", en: "Qaf | Create an account" } },
+  account: { component: Account, title: { ar: "قاف | حسابي", en: "Qaf | My account" }, auth: true },
 };
 
 // Routes live in the hash (#/ideas, #/home/identity) so the site works on any static host.
@@ -35,6 +36,24 @@ export default function App() {
   const [toastState, setToastState] = useState({ message: "", id: 0 });
   const [account, setAccountState] = useState(() => read(KEYS.account, null));
   const [signedIn, setSignedIn] = useState(() => read(KEYS.session, false) && !!read(KEYS.account, null));
+  const [lang, setLangState] = useState(() => {
+    const saved = read(KEYS.lang, DEFAULT_LANG);
+    return LANGS[saved] ? saved : DEFAULT_LANG;
+  });
+
+  // <html lang/dir> follows the chosen language, so the layout mirrors for English.
+  useEffect(() => {
+    applyLang(lang);
+  }, [lang]);
+
+  const setLang = useCallback((next) => {
+    if (!LANGS[next]) return;
+    setLangState(next);
+    write(KEYS.lang, next);
+  }, []);
+
+  const tr = useCallback((ar, en) => (lang === "en" ? en : ar), [lang]);
+  const pick = useCallback((value) => pickLang(value, lang), [lang]);
 
   useEffect(() => {
     const onHash = () => {
@@ -46,8 +65,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = PAGES[route.page].title;
-  }, [route.page]);
+    document.title = pickLang(PAGES[route.page].title, lang);
+  }, [route.page, lang]);
 
   const navigate = useCallback((page, section = "") => {
     window.location.hash = `#/${page}${section ? `/${section}` : ""}`;
@@ -76,9 +95,15 @@ export default function App() {
     window.location.hash = "#/";
   }, []);
 
+  // The untouched sample brand follows the language; a brand the user entered stays as they wrote it.
+  const shownBrand = useMemo(
+    () => (isDefaultBrand(brand) ? (lang === "en" ? DEFAULT_BRAND_EN : DEFAULT_BRAND) : brand),
+    [brand, lang]
+  );
+
   const ctx = useMemo(
-    () => ({ ...route, navigate, toast, brand, setBrand, account, setAccount, signedIn, signIn, signOut }),
-    [route, navigate, toast, brand, setBrand, account, setAccount, signedIn, signIn, signOut]
+    () => ({ ...route, navigate, toast, brand: shownBrand, setBrand, account, setAccount, signedIn, signIn, signOut, lang, setLang, tr, pick }),
+    [route, navigate, toast, shownBrand, setBrand, account, setAccount, signedIn, signIn, signOut, lang, setLang, tr, pick]
   );
 
   // Tools need an account: show the sign-in screen in place, then continue to the page that was asked for.
@@ -95,7 +120,7 @@ export default function App() {
         }}
         className="absolute start-3 -top-16 z-[100] rounded-sm bg-navy px-4 py-2.5 text-white transition-[top] focus:top-3"
       >
-        تخطَّ إلى المحتوى
+        {tr("تخطَّ إلى المحتوى", "Skip to content")}
       </a>
       <Header />
       <main

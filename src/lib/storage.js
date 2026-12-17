@@ -33,6 +33,7 @@ export const KEYS = {
   // Demo accounts live in this browser only; there is no server and passwords are never stored.
   account: "qaf_account_v1",
   session: "qaf_session_v1",
+  lang: "qaf_lang_v1",
 };
 
 export const DEFAULT_BRAND = {
@@ -41,3 +42,14 @@ export const DEFAULT_BRAND = {
   personality: "راقية، هادئة، معاصرة",
   style: "بسيط وأنيق، بألوان محايدة",
 };
+
+/** The sample brand in English, shown while the sample brand is unchanged and the site is in English. */
+export const DEFAULT_BRAND_EN = {
+  name: "LUMA | لوما",
+  description: "Fragrance brand · a refined identity in calm colours",
+  personality: "Refined, calm, contemporary",
+  style: "Simple and elegant, in neutral colours",
+};
+
+export const isDefaultBrand = (brand) =>
+  !!brand && Object.keys(DEFAULT_BRAND).every((k) => brand[k] === DEFAULT_BRAND[k] || brand[k] === DEFAULT_BRAND_EN[k]);

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { extendTailwindMerge } from "tailwind-merge";
 import BrandWaves from "./BrandWaves.jsx";
+import { useApp } from "../AppContext.js";
 
 // Later classes win over earlier ones, so callers can override component defaults.
 const twMerge = extendTailwindMerge({ extend: { theme: { shadow: ["card", "hover"], radius: ["brand", "brand-sm", "brand-xs"] } } });
@@ -230,7 +231,8 @@ export function Select({ label, value, onChange, options, className }) {
 }
 
 /** The saved brand summary shown on the home, ideas and checker pages. */
-export function BrandBar({ brand, action, status = "الهوية المحفوظة", className }) {
+export function BrandBar({ brand, action, status, className }) {
+  const { tr } = useApp();
   return (
     <div className={cx("mb-5 flex flex-wrap items-center gap-4 rounded-brand-sm border border-[#d6ecee] bg-[#f3fafa] p-4", className)}>
       <div className="grid size-[52px] shrink-0 place-items-center rounded-brand-xs bg-mint text-[25px] text-green-dark" aria-hidden="true">◈</div>
@@ -238,11 +240,11 @@ export function BrandBar({ brand, action, status = "الهوية المحفوظ�
         <strong className="block text-navy">{brand.name}</strong>
         <p className="text-[13px] text-muted">{brand.description}</p>
         <div className="mt-2.5 flex flex-col gap-x-6 gap-y-1 text-xs text-muted sm:flex-row sm:flex-wrap">
-          <span><b className="text-navy">شخصية العلامة:</b> {brand.personality}</span>
-          <span><b className="text-navy">أسلوبها البصري:</b> {brand.style}</span>
+          <span><b className="text-navy">{tr("شخصية العلامة:", "Brand personality:")}</b> {brand.personality}</span>
+          <span><b className="text-navy">{tr("أسلوبها البصري:", "Visual style:")}</b> {brand.style}</span>
         </div>
       </div>
-      <span className="rounded-brand-xs border border-[#c2e3e6] bg-white px-3 py-1.5 text-[11px] font-extrabold whitespace-nowrap text-green-dark">{status}</span>
+      <span className="rounded-brand-xs border border-[#c2e3e6] bg-white px-3 py-1.5 text-[11px] font-extrabold whitespace-nowrap text-green-dark">{status ?? tr("الهوية المحفوظة", "Saved identity")}</span>
       {action}
     </div>
   );

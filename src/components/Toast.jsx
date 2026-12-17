@@ -16,7 +16,7 @@ export default function Toast({ message, id }) {
       role="status"
       aria-live="polite"
       className={cx(
-        "pointer-events-none fixed bottom-[84px] left-5 z-[100] max-w-[calc(100%-40px)] rounded-[11px] bg-navy px-[18px] py-3 text-[13px] text-white transition duration-200 print:hidden",
+        "pointer-events-none fixed bottom-[84px] end-5 z-[100] max-w-[calc(100%-40px)] rounded-[11px] bg-navy px-[18px] py-3 text-[13px] text-white transition duration-200 print:hidden",
         visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
       )}
     >

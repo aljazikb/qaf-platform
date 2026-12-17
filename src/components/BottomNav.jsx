@@ -3,11 +3,16 @@ import { useApp } from "../AppContext.js";
 import { LINKS } from "./Header.jsx";
 import { cx } from "./ui.jsx";
 
-const SHORT = { home: "الرئيسية", ideas: "الأفكار", checker: "الفحص", calendar: "التقويم" };
+const SHORT = {
+  home: { ar: "الرئيسية", en: "Home" },
+  ideas: { ar: "الأفكار", en: "Ideas" },
+  checker: { ar: "الفحص", en: "Check" },
+  calendar: { ar: "التقويم", en: "Calendar" },
+};
 
 /** Floating nav at the bottom of the screen, shown only while neither the header nor the footer is in view. */
 export default function BottomNav() {
-  const { page, signedIn } = useApp();
+  const { page, signedIn, tr, pick } = useApp();
   const [headerVisible, setHeaderVisible] = useState(true);
   const [footerVisible, setFooterVisible] = useState(false);
 
@@ -36,7 +41,7 @@ export default function BottomNav() {
 
   return (
     <nav
-      aria-label="تنقل سريع"
+      aria-label={tr("تنقل سريع", "Quick navigation")}
       aria-hidden={!show}
       inert={!show}
       className={cx(
@@ -55,8 +60,8 @@ export default function BottomNav() {
                 page === id && "bg-green text-white hover:bg-green"
               )}
             >
-              <span className="sm:hidden">{SHORT[id]}</span>
-              <span className="hidden sm:inline">{label}</span>
+              <span className="sm:hidden">{pick(SHORT[id])}</span>
+              <span className="hidden sm:inline">{pick(label)}</span>
             </a>
           </li>
         ))}

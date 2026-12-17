@@ -1,12 +1,34 @@
 import { useEffect, useRef, useState } from "react";
+import { useApp } from "../AppContext.js";
 import { cx } from "./ui.jsx";
 
 // Each criterion pairs what QAF offers with where general AI tools fall short.
+// Each cell is an { ar, en } pair; the row id stays stable across languages.
 const ROWS = [
-  ["فهم السياق", "مطابقة ذكية تربط هوية العلامة بالثقافة السعودية بدقة", "مخرجات عامة تفتقر للفهم العميق للسياق المحلي والثقافي"],
-  ["سلامة المحتوى", "قاعدة معرفية متخصصة تضمن سلامة المراجع والأصالة", "احتمالية عالية للوقوع في أخطاء تسويقية غير مقصودة"],
-  ["أصالة الأفكار", "حملات إعلانية قريبة من الجمهور المحلي دون إضرار بهوية الشركة", "الاعتماد على رموز مكررة وسطحية (نخيل وصحراء فقط)"],
-  ["التخطيط والتوجيه", "تقويم تسويقي مستدام يتجاوز المناسبات الوطنية التقليدية", "غياب التوجيه المتخصص لفرق التسويق داخل السوق السعودي"],
+  {
+    id: "context",
+    criterion: { ar: "فهم السياق", en: "Understanding context" },
+    us: { ar: "مطابقة ذكية تربط هوية العلامة بالثقافة السعودية بدقة", en: "Smart matching that ties your brand identity precisely to Saudi culture" },
+    them: { ar: "مخرجات عامة تفتقر للفهم العميق للسياق المحلي والثقافي", en: "Generic output that lacks a deep grasp of local and cultural context" },
+  },
+  {
+    id: "safety",
+    criterion: { ar: "سلامة المحتوى", en: "Content safety" },
+    us: { ar: "قاعدة معرفية متخصصة تضمن سلامة المراجع والأصالة", en: "A specialist knowledge base that keeps references sound and authentic" },
+    them: { ar: "احتمالية عالية للوقوع في أخطاء تسويقية غير مقصودة", en: "A high chance of unintended marketing mistakes" },
+  },
+  {
+    id: "originality",
+    criterion: { ar: "أصالة الأفكار", en: "Original ideas" },
+    us: { ar: "حملات إعلانية قريبة من الجمهور المحلي دون إضرار بهوية الشركة", en: "Campaigns that resonate with local audiences without compromising your brand" },
+    them: { ar: "الاعتماد على رموز مكررة وسطحية (نخيل وصحراء فقط)", en: "Reliance on repetitive, surface-level symbols (just palms and desert)" },
+  },
+  {
+    id: "planning",
+    criterion: { ar: "التخطيط والتوجيه", en: "Planning and guidance" },
+    us: { ar: "تقويم تسويقي مستدام يتجاوز المناسبات الوطنية التقليدية", en: "A year-round marketing calendar that goes beyond the usual national occasions" },
+    them: { ar: "غياب التوجيه المتخصص لفرق التسويق داخل السوق السعودي", en: "No specialist guidance for marketing teams in the Saudi market" },
+  },
 ];
 
 function Mark({ yes }) {
@@ -29,6 +51,7 @@ const qaf = "bg-mint border border-[#bfe1e4] md:border-y-0 md:border-x rounded-b
 
 /** «لماذا تختار قاف؟» as a comparison table: four criteria, the QAF column raised. */
 export default function WhyCompare() {
+  const { tr, pick } = useApp();
   const ref = useRef(null);
   const [seen, setSeen] = useState(false);
 
@@ -54,7 +77,7 @@ export default function WhyCompare() {
     <div
       ref={ref}
       role="table"
-      aria-label="مقارنة بين قاف وأدوات الذكاء الاصطناعي العامة"
+      aria-label={tr("مقارنة بين قاف وأدوات الذكاء الاصطناعي العامة", "Comparison of Qaf and general-purpose AI tools")}
       className="grid grid-cols-2 gap-x-2 gap-y-2 md:grid-cols-[minmax(140px,.75fr)_minmax(0,1.2fr)_minmax(0,1fr)] md:gap-0"
     >
       <div role="row" className="contents">
@@ -63,19 +86,19 @@ export default function WhyCompare() {
           role="columnheader"
           className={cx(qaf, "flex items-center gap-2 px-4 pt-5 pb-4 text-base font-bold text-green-dark md:rounded-tl-[22px] md:border-t md:px-5")}
         >
-          قاف
-          <span className="rounded-brand-xs bg-green px-2.5 py-1 text-[11px] text-white">الأنسب لعلامتك</span>
+          {tr("قاف", "Qaf")}
+          <span className="rounded-brand-xs bg-green px-2.5 py-1 text-[11px] text-white">{tr("الأنسب لعلامتك", "Best for your brand")}</span>
         </span>
         <span role="columnheader" className="flex items-end px-4 pb-4 text-base font-bold text-muted md:px-5">
-          أدوات الذكاء الاصطناعي العامة
+          {tr("أدوات الذكاء الاصطناعي العامة", "General-purpose AI tools")}
         </span>
       </div>
 
-      {ROWS.map(([criterion, us, them], i) => {
+      {ROWS.map(({ id, criterion, us, them }, i) => {
         const last = i === ROWS.length - 1;
         const r = rise(i + 1);
         return (
-          <div role="row" key={criterion} className="contents">
+          <div role="row" key={id} className="contents">
             <span
               role="rowheader"
               className={cx(
@@ -84,7 +107,7 @@ export default function WhyCompare() {
               )}
               style={r.style}
             >
-              {criterion}
+              {pick(criterion)}
             </span>
             <span
               role="cell"
@@ -92,7 +115,7 @@ export default function WhyCompare() {
               style={r.style}
             >
               <Mark yes />
-              <span>{us}</span>
+              <span>{pick(us)}</span>
             </span>
             <span
               role="cell"
@@ -100,7 +123,7 @@ export default function WhyCompare() {
               style={r.style}
             >
               <Mark />
-              <span>{them}</span>
+              <span>{pick(them)}</span>
             </span>
           </div>
         );
