@@ -72,6 +72,23 @@ export default function Header() {
   const menuRef = useRef(null);
   const buttonRef = useRef(null);
   const sheetRef = useRef(null);
+  const cardRef = useRef(null);
+  // The sheet stays mounted for its closing fade (150ms); `shown` drives the transition.
+  const [mounted, setMounted] = useState(false);
+  const [shown, setShown] = useState(false);
+  const [sheetTop, setSheetTop] = useState(68);
+
+  useEffect(() => {
+    if (open) {
+      setSheetTop(Math.round(cardRef.current?.getBoundingClientRect().bottom ?? 68));
+      setMounted(true);
+      const id = requestAnimationFrame(() => requestAnimationFrame(() => setShown(true)));
+      return () => cancelAnimationFrame(id);
+    }
+    setShown(false);
+    const t = setTimeout(() => setMounted(false), 150);
+    return () => clearTimeout(t);
+  }, [open]);
 
   // Close both menus on navigation.
   useEffect(() => {
@@ -98,7 +115,7 @@ export default function Header() {
     if (!open) return;
     const sheet = sheetRef.current;
     const focusables = () => [buttonRef.current, ...(sheet?.querySelectorAll("a[href], button:not([disabled])") || [])].filter(Boolean);
-    focusables()[1]?.focus();
+    requestAnimationFrame(() => focusables()[1]?.focus());
     const close = () => {
       setOpen(false);
       buttonRef.current?.focus();
@@ -135,7 +152,7 @@ export default function Header() {
 
   return (
     <header id="site-header" className="relative z-50 mx-auto max-w-[1360px] px-[clamp(12px,3vw,32px)] pt-3 print:hidden">
-      <div className="relative z-10 rounded-brand-sm border border-line bg-white text-navy shadow-card sm:rounded-brand">
+      <div ref={cardRef} className="relative z-10 rounded-brand-sm border border-line bg-white text-navy shadow-card sm:rounded-brand">
         <div className="flex min-h-14 items-center gap-x-6 gap-y-3 px-[clamp(12px,3vw,28px)] py-1.5 md:min-h-[72px] md:py-2.5">
           <a href="#/" className="shrink-0" aria-label={tr("قاف – الصفحة الرئيسية", "Qaf – home page")}>
             <LogoTile className="h-10 md:h-12" />
@@ -224,44 +241,57 @@ export default function Header() {
           </div>
         </div>
       </div>
-      {open && <div className="fixed inset-0 z-0 bg-navy/30 md:hidden" aria-hidden="true" onClick={() => setOpen(false)} />}
       <nav
         id="mobile-nav"
         ref={sheetRef}
         aria-label={tr("القائمة", "Menu")}
-        hidden={!open}
-        className="absolute inset-x-0 top-0 z-[5] max-h-dvh overflow-y-auto rounded-b-[22px] border-b border-line bg-white px-[clamp(16px,4vw,28px)] pt-[84px] pb-5 shadow-hover md:hidden"
+        hidden={!mounted}
+        style={{ top: sheetTop, height: `calc(100dvh - ${sheetTop}px)` }}
+        className={cx(
+          "fixed inset-x-0 z-[5] flex flex-col overflow-y-auto bg-white px-6 pt-4 pb-[max(16px,env(safe-area-inset-bottom))] md:hidden",
+          "transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none",
+          shown ? "translate-y-0 opacity-100 duration-200" : "-translate-y-2 opacity-0"
+        )}
       >
-        <ul>
-          {sheetLinks.map(([id, label]) => (
+        <ul className="divide-y divide-[#E5E7EB]">
+          {[...sheetLinks, ...(signedIn ? [["account", { ar: `حسابي · ${account?.name ?? ""}`, en: `My account · ${account?.name ?? ""}` }]] : [])].map(([id, label]) => (
             <li key={id}>
-              <a href={`#/${id}`} aria-current={page === id ? "page" : undefined} className={cx(linkClass(page === id), "py-3 text-base")}>
+              <a
+                href={`#/${id}`}
+                aria-current={page === id ? "page" : undefined}
+                onClick={() => setOpen(false)}
+                className={cx(
+                  "relative flex h-14 items-center ps-4 text-[18px] text-navy",
+                  page === id && "font-semibold text-[#3E7F8B] before:absolute before:inset-y-3 before:start-0 before:w-[3px] before:rounded-full before:bg-[#3E7F8B]"
+                )}
+              >
                 {pick(label)}
               </a>
             </li>
           ))}
         </ul>
-        {signedIn ? (
-          <div className="mt-2 border-t border-line pt-2">
-            <a href="#/account" aria-current={page === "account" ? "page" : undefined} className={cx(linkClass(page === "account"), "py-3 text-base")}>
-              {tr("حسابي", "My account")} · {account?.name}
-            </a>
-            <button type="button" onClick={signOut} className={cx(linkClass(false), "w-full cursor-pointer py-3 text-start text-base text-terracotta")}>
-              {tr("تسجيل الخروج", "Sign out")}
-            </button>
+        <div className="mt-auto pt-6">
+          <div className="grid gap-3">
+            {signedIn ? (
+              <button
+                type="button"
+                onClick={signOut}
+                className="flex h-12 w-full cursor-pointer items-center justify-center rounded-brand-xs border-[1.5px] border-terracotta text-base font-bold text-terracotta transition-colors hover:bg-[#fdf1ec]"
+              >
+                {tr("تسجيل الخروج", "Sign out")}
+              </button>
+            ) : (
+              <>
+                <a href="#/login" onClick={() => setOpen(false)} className="flex h-12 items-center justify-center rounded-brand-xs border-[1.5px] border-green text-base font-bold text-green-dark transition-colors hover:bg-mint-soft">
+                  {tr("تسجيل الدخول", "Sign in")}
+                </a>
+                <a href="#/signup" onClick={() => setOpen(false)} className="flex h-12 items-center justify-center rounded-brand-xs bg-green text-base font-bold text-white transition-colors hover:bg-green-dark">
+                  {tr("إنشاء حساب", "Create account")}
+                </a>
+              </>
+            )}
           </div>
-        ) : (
-          <div className="mt-4 grid gap-2.5">
-            <a href="#/login" className="flex h-12 items-center justify-center rounded-brand-xs border-[1.5px] border-green text-base font-bold text-green-dark transition-colors hover:bg-mint-soft">
-              {tr("تسجيل الدخول", "Sign in")}
-            </a>
-            <a href="#/signup" className="flex h-12 items-center justify-center rounded-brand-xs bg-green text-base font-bold text-white transition-colors hover:bg-green-dark">
-              {tr("إنشاء حساب", "Create account")}
-            </a>
-          </div>
-        )}
-        <div className="mt-4 border-t border-line pt-2">
-          <LangRow className="rounded-brand-xs px-3.5 text-navy hover:bg-mint-soft" />
+          <LangRow className="mt-4 w-auto justify-center gap-1.5 text-sm font-medium text-muted [&_svg]:size-4 mx-auto" />
         </div>
       </nav>
     </header>
