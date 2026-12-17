@@ -14,7 +14,6 @@ export default function Footer() {
     : [
         ["home", { ar: "الرئيسية", en: "Home" }],
         ["login", { ar: "تسجيل الدخول", en: "Sign in" }],
-        ["signup", { ar: "إنشاء حساب", en: "Create an account" }],
       ];
   return (
     <footer id="site-footer" className="relative -mt-[clamp(36px,5vw,72px)] text-white print:hidden">

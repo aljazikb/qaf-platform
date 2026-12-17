@@ -210,17 +210,17 @@ export default function Header() {
             ) : (
               <>
                 <a href="#/login" className={linkClass(page === "login")}>{tr("تسجيل الدخول", "Sign in")}</a>
-                <a href="#/signup" className="rounded-brand-xs bg-green px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-green-dark">
-                  {tr("إنشاء حساب", "Create an account")}
+                <a href="#/login" className="rounded-brand-xs bg-green px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-green-dark">
+                  {tr("جرّب قاف", "Try Qaf")}
                 </a>
               </>
             )}
           </div>
-          {/* Mobile (under 768px): logo at the start; a small Create account button and the menu button at the end. */}
+          {/* Mobile (under 768px): logo at the start; a small Try Qaf button and the menu button at the end. */}
           <div className="ms-auto flex items-center gap-1.5 md:hidden">
             {!signedIn && !open && (
-              <a href="#/signup" className="flex h-9 items-center rounded-brand-xs bg-green px-3 text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-green-dark">
-                {tr("إنشاء حساب", "Create an account")}
+              <a href="#/login" className="flex h-9 items-center rounded-brand-xs bg-green px-3 text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-green-dark">
+                {tr("جرّب قاف", "Try Qaf")}
               </a>
             )}
             <button
@@ -276,8 +276,8 @@ export default function Header() {
                     <a href="#/login" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-brand-xs border-[1.5px] border-green text-sm font-bold text-green-dark transition-colors hover:bg-mint-soft">
                       {tr("تسجيل الدخول", "Sign in")}
                     </a>
-                    <a href="#/signup" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-brand-xs bg-green text-sm font-bold text-white transition-colors hover:bg-green-dark">
-                      {tr("إنشاء حساب", "Create an account")}
+                    <a href="#/login" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-brand-xs bg-green text-sm font-bold text-white transition-colors hover:bg-green-dark">
+                      {tr("جرّب قاف", "Try Qaf")}
                     </a>
                   </>
                 )}

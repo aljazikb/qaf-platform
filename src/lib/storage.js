@@ -53,3 +53,15 @@ export const DEFAULT_BRAND_EN = {
 
 export const isDefaultBrand = (brand) =>
   !!brand && Object.keys(DEFAULT_BRAND).every((k) => brand[k] === DEFAULT_BRAND[k] || brand[k] === DEFAULT_BRAND_EN[k]);
+
+/** The one shared demo account: every sign-in, with any details or none, opens it. */
+export const DEMO_ACCOUNT = {
+  name: "LUMA",
+  email: "demo@luma.example",
+  company: DEFAULT_BRAND.name,
+  sector: "عطور وتجميل",
+  description: DEFAULT_BRAND.description,
+  personality: DEFAULT_BRAND.personality,
+  style: DEFAULT_BRAND.style,
+  createdAt: "2026-12-17T00:00:00.000Z",
+};

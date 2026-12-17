@@ -20,7 +20,7 @@ export const PAGES = {
   checker: { component: Checker, title: { ar: "قاف | فحص المحتوى", en: "Qaf | Content check" }, auth: true },
   calendar: { component: Calendar, title: { ar: "قاف | التقويم الذكي", en: "Qaf | Smart calendar" }, auth: true },
   login: { component: Auth, title: { ar: "قاف | تسجيل الدخول", en: "Qaf | Sign in" } },
-  signup: { component: Auth, title: { ar: "قاف | إنشاء حساب", en: "Qaf | Create an account" } },
+  signup: { component: Auth, title: { ar: "قاف | تسجيل الدخول", en: "Qaf | Sign in" } },
   account: { component: Account, title: { ar: "قاف | حسابي", en: "Qaf | My account" }, auth: true },
 };
 
