@@ -70,7 +70,7 @@ const INSPIRATION = [
     type: "yearlong",
     tag: { ar: "طوال العام", en: "All year" },
     title: { ar: "جلسة القهوة السعودية", en: "Saudi coffee gathering" },
-    body: { ar: "يناسب الحملات الحسية التي تربط الروائح والطقوس بالضيافة، لكنه أبعد عن مجموعة الغطاء من ورد الطائف.", en: "Suits sensory campaigns that link scents and rituals to hospitality, but is a weaker fit for the cover collection than the Taif rose." },
+    body: { ar: "يناسب الحملات الحسية التي تربط الروائح والطقوس بالضيافة، لكنه أبعد عن منتجات LUMA من ورد الطائف.", en: "Suits sensory campaigns that link scents and rituals to hospitality, but is a weaker fit for LUMA's products than the Taif rose." },
     year: { ar: "✓ فُعّل في 2025", en: "✓ Activated in 2025" },
   },
   {
