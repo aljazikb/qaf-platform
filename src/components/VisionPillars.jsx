@@ -9,35 +9,35 @@ const PILLARS = [
     tint: "bg-[#d9eff1]",
     title: { ar: "أصالة تنطلق من هويتك", en: "Authenticity rooted in your identity" },
     body: {
-      ar: "نربط شخصية علامتك بعناصر ثقافية سعودية موثّقة، فتأتي حملاتك قريبة من الجمهور دون أن تفقد هويتها.",
-      en: "We link your brand's personality to documented Saudi cultural elements, so your campaigns feel close to your audience without losing who you are.",
+      ar: "نربط شخصية علامتك بعناصر ثقافية سعودية موثّقة، فتصل حملاتك إلى جمهورك دون أن تفقد هويتها.",
+      en: "We link your brand's personality to documented Saudi cultural elements, so your campaigns reach your audience without losing who you are.",
     },
   },
   {
     piece: "house",
     tint: "bg-[#fde3db]",
-    title: { ar: "ضمان الالتزام والسلامة الثقافية", en: "Compliance and cultural safety" },
+    title: { ar: "محتوى ثقافي آمن", en: "Culturally safe content" },
     body: {
-      ar: "وسيط موثوق يحمي العلامة التجارية من الأخطاء التسويقية ويحترم سياق الموروث.",
-      en: "A trusted go-between that protects your brand from marketing missteps and respects the context of heritage.",
+      ar: "نراجع معك قبل النشر لنحمي علامتك من الأخطاء التسويقية ونحترم سياق الموروث.",
+      en: "We review with you before you publish, protecting your brand from marketing mistakes and respecting the context of heritage.",
     },
   },
   {
     piece: "dunes",
     tint: "bg-[#fdebd0]",
-    title: { ar: "استمرارية الإلهام طوال العام", en: "Inspiration all year round" },
+    title: { ar: "إلهام طوال العام", en: "Inspiration all year round" },
     body: {
-      ar: "نتجاوز الموسمية المحدودة لنقدم محتوى مستداماً يعزز الارتباط بالجمهور.",
-      en: "We go beyond short seasonal moments to offer lasting content that deepens your connection with your audience.",
+      ar: "لا نكتفي بالمواسم، بل نقدم محتوى مستمرًا يقرّبك من جمهورك.",
+      en: "We go beyond the seasons with ongoing content that brings you closer to your audience.",
     },
   },
   {
     piece: "sea",
     tint: "bg-[#e0f6f9]",
-    title: { ar: "منصة ذكية متكاملة", en: "One smart, integrated platform" },
+    title: { ar: "منصة واحدة متكاملة", en: "One integrated platform" },
     body: {
-      ar: "تجمع بين تحليل الهوية، التحقق الثقافي، والتقويم التسويقي في مسار واحد.",
-      en: "Identity analysis, cultural checks and a marketing calendar, brought together in one flow.",
+      ar: "تحليل الهوية، والتحقق الثقافي، والتقويم التسويقي، في مسار واحد.",
+      en: "Identity analysis, cultural checks and a marketing calendar, all in one flow.",
     },
   },
 ];

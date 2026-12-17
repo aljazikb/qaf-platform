@@ -50,8 +50,8 @@ export default function Home() {
         <HeroTitle id="hero-title" accent={tr("قاف", "Qaf")} className="mt-0 mb-3.5">{tr("هويتان، وبينهما", "Two identities, bridged by")}</HeroTitle>
         <p className="max-w-[58ch] text-[17px] leading-[1.9] text-[#3d4757]">
           {tr(
-            "نساعد الشركات والعلامات التجارية على توظيف التراث الثقافي السعودي في حملاتها الإعلانية والتسويقية بأفكار مبتكرة ومستدامة طوال العام.",
-            "We help companies and brands bring Saudi cultural heritage into their advertising and marketing campaigns, with fresh, sustainable ideas all year round."
+            "نساعد العلامات التجارية على توظيف التراث الثقافي السعودي في حملاتها التسويقية، بأفكار جديدة طوال العام.",
+            "We help brands bring Saudi cultural heritage into their marketing campaigns, with fresh ideas all year round."
           )}
         </p>
         <div className="mt-6 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
@@ -62,7 +62,7 @@ export default function Home() {
 
       {/* Trust first: partner logos right under the hero */}
       <Band aria-labelledby="partners-title" className="bg-white">
-        <PanelHead id="partners-title" title={tr("شركاء النجاح", "Our partners")} lead={tr("الجهات والمستفيدون الذين نعمل معهم.", "The organisations and beneficiaries we work with.")} className="justify-center text-center" />
+        <PanelHead id="partners-title" title={tr("شركاؤنا", "Our partners")} lead={tr("الجهات التي نعمل معها.", "The organisations we work with.")} className="justify-center text-center" />
         {/* Marquee: two identical copies slide by half the track width for a seamless loop */}
         <div dir="ltr" className="group/marquee -mx-2 overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
           <div className="flex w-max animate-marquee group-hover/marquee:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none">
@@ -94,15 +94,15 @@ export default function Home() {
       <WaveDivider from="var(--color-navy)" to="#ffffff" />
 
       <Band aria-labelledby="why-title" className="bg-white">
-        <PanelHead id="why-title" title={tr("لماذا تختار قاف؟", "Why choose Qaf?")} lead={tr("نربطك بالثقافة.. بأمان وثقة", "We connect you to culture, safely and with confidence")} />
+        <PanelHead id="why-title" title={tr("لماذا قاف؟", "Why Qaf?")} lead={tr("نربطك بالثقافة بثقة وأمان", "We connect you to culture, safely and with confidence")} />
         <WhyCompare />
       </Band>
       <WaveDivider from="#ffffff" to="#fbf6ec" flip />
 
       <Band aria-labelledby="pillars-title" className="overflow-hidden bg-[#fbf6ec]">
         <PanelHead id="pillars-title" eyebrow={tr("رؤيتنا", "Our vision")}
-          title={tr("أربع ركائز تكتمل بها قاف", "Four pillars that make Qaf complete")}
-          lead={tr("كل ركيزة تمثّل ربعًا من شعارنا. اختر واحدة لتعرف أكثر.", "Each pillar is one quarter of our logo. Pick one to learn more.")} />
+          title={tr("أربع ركائز تقوم عليها قاف", "The four pillars behind Qaf")}
+          lead={tr("كل ركيزة ربعٌ من شعارنا. اختر واحدة لتعرف أكثر.", "Each pillar is a quarter of our logo. Pick one to learn more.")} />
         <VisionPillars />
       </Band>
 
@@ -112,9 +112,9 @@ export default function Home() {
         inner="grid justify-items-center gap-3 pt-[clamp(80px,10vw,120px)] text-center"
         edge={<WaveDivider from="transparent" to="#fbf6ec" flip className="absolute inset-x-0 top-0 rotate-180" />}
       >
-        <h2 id="cta-title" className="text-[clamp(28px,4.2vw,46px)] leading-[1.3]">{tr("هل ترغب في أن تكون أحد شركائنا؟", "Would you like to become a partner?")}</h2>
-        <p className="max-w-[52ch] text-base text-muted sm:text-lg">{tr("انضم إلى منصة قاف وابدأ في إثراء حضورك الثقافي بأمان وثقة.", "Join Qaf and start enriching your cultural presence, safely and with confidence.")}</p>
-        <Button size="lg" className="mt-2 min-h-[52px] w-full px-8 text-base sm:w-auto" onClick={() => navigate("ideas")}>{tr("كن جزءاً منا", "Join us")}</Button>
+        <h2 id="cta-title" className="text-[clamp(28px,4.2vw,46px)] leading-[1.3]">{tr("تريد أن تكون شريكًا لنا؟", "Want to partner with us?")}</h2>
+        <p className="max-w-[52ch] text-base text-muted sm:text-lg">{tr("انضم إلى قاف وابدأ في إثراء حضورك الثقافي بثقة وأمان.", "Join Qaf and start enriching your cultural presence, safely and with confidence.")}</p>
+        <Button size="lg" className="mt-2 min-h-[52px] w-full px-8 text-base sm:w-auto" onClick={() => navigate("ideas")}>{tr("انضم إلينا", "Join us")}</Button>
       </Band>
     </>
   );

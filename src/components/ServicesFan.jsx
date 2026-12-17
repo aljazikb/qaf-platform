@@ -7,20 +7,20 @@ const SERVICES = [
     page: "ideas",
     piece: "palm",
     tint: "bg-[#d9eff1]",
-    title: { ar: "اكتشاف الإلهام الثقافي", en: "Discover cultural inspiration" },
+    title: { ar: "اكتشف الإلهام الثقافي", en: "Discover cultural inspiration" },
     body: {
-      ar: "تحليل هوية علامتك وربطها بالعناصر الثقافية المناسبة لتوليد أفكار إعلانية فريدة.",
-      en: "We analyse your brand identity and match it with the right cultural elements to generate distinctive campaign ideas.",
+      ar: "نحلل هوية علامتك ونربطها بالعناصر الثقافية المناسبة لنقترح أفكارًا إعلانية مميزة.",
+      en: "We analyse your brand identity and match it with the right cultural elements to suggest distinctive campaign ideas.",
     },
   },
   {
     page: "checker",
     piece: "house",
     tint: "bg-[#fde3db]",
-    title: { ar: "مراجعة التصاميم والتحقق", en: "Design review and verification" },
+    title: { ar: "راجع تصاميمك", en: "Review your designs" },
     body: {
-      ar: "فحص التصاميم الإعلانية للتأكد من سلامة توظيف العناصر الثقافية واحترام سياقها.",
-      en: "We check your ad designs to make sure cultural elements are used correctly and their context is respected.",
+      ar: "نفحص تصاميمك الإعلانية لنتأكد أن العناصر الثقافية في مكانها الصحيح وتحترم سياقها.",
+      en: "We check your ad designs to make sure cultural elements are used correctly and with respect for their context.",
     },
   },
   {
@@ -29,8 +29,8 @@ const SERVICES = [
     tint: "bg-[#fdebd0]",
     title: { ar: "التقويم التسويقي الذكي", en: "Smart marketing calendar" },
     body: {
-      ar: "اقتراح فرص موسمية ومستدامة على مدار العام لدعم استمرارية الحضور الإبداعي.",
-      en: "Seasonal and evergreen opportunities throughout the year to keep your creative presence going.",
+      ar: "فرص موسمية وأخرى طوال العام، ليبقى حضورك الإبداعي مستمرًا.",
+      en: "Seasonal and year-round opportunities to keep your creative presence going.",
     },
   },
 ];
@@ -85,7 +85,7 @@ export default function ServicesFan() {
     <div ref={ref} className="relative">
       <div className="mb-5 grid gap-1.5 text-center">
         <h2 id="services-title" className="text-[clamp(26px,3.6vw,40px)] text-white">{tr("تعرّف على خدماتنا", "Explore our services")}</h2>
-        <p className="text-[15px] text-[#c9d3dc]">{tr("ثلاث خطوات ذكية تأخذك من الهوية إلى الإلهام الثقافي المستدام", "Three smart steps that take you from identity to lasting cultural inspiration")}</p>
+        <p className="text-[15px] text-[#c9d3dc]">{tr("ثلاث خطوات تأخذك من هوية علامتك إلى إلهام ثقافي لا ينقطع", "Three steps from your brand identity to cultural inspiration that keeps going")}</p>
       </div>
 
       {/* The fan grows with the screen height: whatever the header, hint and button leave free.
@@ -142,7 +142,7 @@ export default function ServicesFan() {
           );
         })}
       </div>
-      <p className="text-center text-[13px] text-[#c9d3dc] [@media(max-height:700px)]:hidden">{tr("اضغط على أي ورقة لتجيبها للأمام", "Tap any card to bring it to the front")}</p>
+      <p className="text-center text-[13px] text-[#c9d3dc] [@media(max-height:700px)]:hidden">{tr("اختر أي بطاقة لتعرضها في المقدمة", "Tap any card to bring it to the front")}</p>
     </div>
   );
 }

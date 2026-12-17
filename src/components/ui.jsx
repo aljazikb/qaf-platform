@@ -241,7 +241,7 @@ export function BrandBar({ brand, action, status, className }) {
         <p className="text-[13px] text-muted">{brand.description}</p>
         <div className="mt-2.5 flex flex-col gap-x-6 gap-y-1 text-xs text-muted sm:flex-row sm:flex-wrap">
           <span><b className="text-navy">{tr("شخصية العلامة:", "Brand personality:")}</b> {brand.personality}</span>
-          <span><b className="text-navy">{tr("أسلوبها البصري:", "Visual style:")}</b> {brand.style}</span>
+          <span><b className="text-navy">{tr("الأسلوب البصري:", "Visual style:")}</b> {brand.style}</span>
         </div>
       </div>
       <span className="rounded-brand-xs border border-[#c2e3e6] bg-white px-3 py-1.5 text-[11px] font-extrabold whitespace-nowrap text-green-dark">{status ?? tr("الهوية المحفوظة", "Saved identity")}</span>

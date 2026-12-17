@@ -8,26 +8,26 @@ const ROWS = [
   {
     id: "context",
     criterion: { ar: "فهم السياق", en: "Understanding context" },
-    us: { ar: "مطابقة ذكية تربط هوية العلامة بالثقافة السعودية بدقة", en: "Smart matching that ties your brand identity precisely to Saudi culture" },
-    them: { ar: "مخرجات عامة تفتقر للفهم العميق للسياق المحلي والثقافي", en: "Generic output that lacks a deep grasp of local and cultural context" },
+    us: { ar: "مطابقة دقيقة بين هوية علامتك والثقافة السعودية", en: "Precise matching between your brand identity and Saudi culture" },
+    them: { ar: "مخرجات عامة لا تفهم السياق المحلي والثقافي بعمق", en: "Generic output with little grasp of local and cultural context" },
   },
   {
     id: "safety",
     criterion: { ar: "سلامة المحتوى", en: "Content safety" },
-    us: { ar: "قاعدة معرفية متخصصة تضمن سلامة المراجع والأصالة", en: "A specialist knowledge base that keeps references sound and authentic" },
-    them: { ar: "احتمالية عالية للوقوع في أخطاء تسويقية غير مقصودة", en: "A high chance of unintended marketing mistakes" },
+    us: { ar: "قاعدة معرفية متخصصة تضمن مراجع صحيحة وأصيلة", en: "A specialist knowledge base that keeps references accurate and authentic" },
+    them: { ar: "أخطاء تسويقية غير مقصودة واردة بكثرة", en: "Unintended marketing mistakes are common" },
   },
   {
     id: "originality",
     criterion: { ar: "أصالة الأفكار", en: "Original ideas" },
-    us: { ar: "حملات إعلانية قريبة من الجمهور المحلي دون إضرار بهوية الشركة", en: "Campaigns that resonate with local audiences without compromising your brand" },
-    them: { ar: "الاعتماد على رموز مكررة وسطحية (نخيل وصحراء فقط)", en: "Reliance on repetitive, surface-level symbols (just palms and desert)" },
+    us: { ar: "حملات قريبة من الجمهور المحلي تحافظ على هوية علامتك", en: "Campaigns that resonate locally while keeping your brand identity" },
+    them: { ar: "رموز مكررة وسطحية (نخيل وصحراء فقط)", en: "Repetitive, surface-level symbols (just palms and desert)" },
   },
   {
     id: "planning",
     criterion: { ar: "التخطيط والتوجيه", en: "Planning and guidance" },
-    us: { ar: "تقويم تسويقي مستدام يتجاوز المناسبات الوطنية التقليدية", en: "A year-round marketing calendar that goes beyond the usual national occasions" },
-    them: { ar: "غياب التوجيه المتخصص لفرق التسويق داخل السوق السعودي", en: "No specialist guidance for marketing teams in the Saudi market" },
+    us: { ar: "تقويم تسويقي يمتد طوال العام ويتجاوز المناسبات الوطنية المعتادة", en: "A year-round marketing calendar that goes beyond the usual national occasions" },
+    them: { ar: "لا توجيه متخصص لفرق التسويق في السوق السعودي", en: "No specialist guidance for marketing teams in the Saudi market" },
   },
 ];
 
@@ -77,7 +77,7 @@ export default function WhyCompare() {
     <div
       ref={ref}
       role="table"
-      aria-label={tr("مقارنة بين قاف وأدوات الذكاء الاصطناعي العامة", "Comparison of Qaf and general-purpose AI tools")}
+      aria-label={tr("مقارنة بين قاف وأدوات الذكاء الاصطناعي العامة", "Qaf compared with general-purpose AI tools")}
       className="grid grid-cols-2 gap-x-2 gap-y-2 md:grid-cols-[minmax(140px,.75fr)_minmax(0,1.2fr)_minmax(0,1fr)] md:gap-0"
     >
       <div role="row" className="contents">

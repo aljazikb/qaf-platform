@@ -53,7 +53,7 @@ export default function ServicesJourney({ steps }) {
           aria-hidden="true"
           className="mx-auto mt-2 block h-[3px] w-14 origin-center scale-x-0 rounded-full bg-gold transition-transform delay-200 duration-700 ease-out-soft group-data-[inview=true]/svc:scale-x-100 motion-reduce:scale-x-100"
         />
-        <p className="mt-3 text-sm text-[#c9d3dc]">{tr("ثلاث خطوات ذكية تأخذك من الهوية إلى الإلهام الثقافي المستدام", "Three smart steps that take you from identity to lasting cultural inspiration")}</p>
+        <p className="mt-3 text-sm text-[#c9d3dc]">{tr("ثلاث خطوات تأخذك من هوية علامتك إلى إلهام ثقافي لا ينقطع", "Three steps from your brand identity to cultural inspiration that keeps going")}</p>
       </div>
 
       <div className="relative mx-auto max-w-[980px]">

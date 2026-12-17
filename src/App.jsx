@@ -16,7 +16,7 @@ import Account from "./pages/Account.jsx";
 
 export const PAGES = {
   home: { component: Home, title: { ar: "قاف | هويتان، وبينهما قاف", en: "Qaf | Two identities, bridged by Qaf" } },
-  ideas: { component: Ideas, title: { ar: "قاف | اكتشاف الإلهام الثقافي", en: "Qaf | Discover cultural inspiration" }, auth: true },
+  ideas: { component: Ideas, title: { ar: "قاف | اكتشف الإلهام الثقافي", en: "Qaf | Discover cultural inspiration" }, auth: true },
   checker: { component: Checker, title: { ar: "قاف | فحص المحتوى", en: "Qaf | Content check" }, auth: true },
   calendar: { component: Calendar, title: { ar: "قاف | التقويم الذكي", en: "Qaf | Smart calendar" }, auth: true },
   login: { component: Auth, title: { ar: "قاف | تسجيل الدخول", en: "Qaf | Sign in" } },
@@ -120,7 +120,7 @@ export default function App() {
         }}
         className="absolute start-3 -top-16 z-[100] rounded-sm bg-navy px-4 py-2.5 text-white transition-[top] focus:top-3"
       >
-        {tr("تخطَّ إلى المحتوى", "Skip to content")}
+        {tr("انتقل إلى المحتوى", "Skip to content")}
       </a>
       <Header />
       <main

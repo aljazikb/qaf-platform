@@ -44,7 +44,7 @@ export const UNSET = { personality: { ar: "لم تُحدَّد بعد", en: "Not
 export const isUnset = (text) => !text || text.startsWith("لم ") || text === UNSET.style.en;
 
 const NEXT_LABEL = {
-  ideas: { ar: "اكتشاف الأفكار", en: "Discover ideas" },
+  ideas: { ar: "اكتشف الأفكار", en: "Discover ideas" },
   checker: { ar: "فحص المحتوى", en: "Content check" },
   calendar: { ar: "التقويم الذكي", en: "Smart calendar" },
   account: { ar: "حسابك", en: "your account" },
@@ -81,7 +81,7 @@ export default function Auth({ next }) {
     if (!account || account.email.toLowerCase() !== form.email.trim().toLowerCase()) {
       setError(
         tr(
-          "ما لقينا حساب بهذا البريد على هذا الجهاز. تأكد من البريد أو أنشئ حسابًا جديدًا.",
+          "لم نجد حسابًا بهذا البريد على هذا الجهاز. تحقق من البريد أو أنشئ حسابًا جديدًا.",
           "We couldn't find an account with this email on this device. Check the email or create a new account."
         )
       );
@@ -104,7 +104,7 @@ export default function Auth({ next }) {
     setAccount(created);
     setBrand({ name: created.company, description: sectorLabel(created.sector, lang), personality: pick(UNSET.personality), style: pick(UNSET.style) });
     signIn();
-    toast(tr("تم إنشاء حسابك. أكمل معلومات شركتك", "Your account is ready. Now complete your company details"));
+    toast(tr("حسابك جاهز. أكمل معلومات شركتك", "Your account is ready. Now add your company details"));
     navigate("account");
   };
 
@@ -126,11 +126,11 @@ export default function Auth({ next }) {
         <div className="grid content-center p-[clamp(24px,4vw,48px)]">
           {next && (
             <p className="mb-5 rounded-brand-xs bg-mint px-4 py-3 text-[13px] font-bold text-progress-fg">
-              {tr("سجّل دخولك للوصول إلى ", "Sign in to open ")}
+              {tr("سجّل الدخول لفتح ", "Sign in to open ")}
               {pick(NEXT_LABEL[next]) || tr("هذه الصفحة", "this page")}.
             </p>
           )}
-          <Eyebrow>{isSignup ? tr("ابدأ مع قاف", "Get started with Qaf") : tr("مرحبًا بعودتك", "Welcome back")}</Eyebrow>
+          <Eyebrow>{isSignup ? tr("ابدأ مع قاف", "Get started with Qaf") : tr("أهلًا بعودتك", "Welcome back")}</Eyebrow>
           <h1 className="mt-1 mb-6 text-[clamp(26px,3vw,34px)] text-navy">{isSignup ? tr("إنشاء حساب", "Create an account") : tr("تسجيل الدخول", "Sign in")}</h1>
 
           <form className="grid gap-4" onSubmit={isSignup ? signup : login}>
@@ -164,9 +164,9 @@ export default function Auth({ next }) {
           </form>
 
           <p className="mt-5 border-t border-line pt-5 text-center text-sm text-muted">
-            {isSignup ? tr("عندك حساب؟ ", "Already have an account? ") : tr("ما عندك حساب؟ ", "Don't have an account? ")}
+            {isSignup ? tr("لديك حساب؟ ", "Already have an account? ") : tr("ليس لديك حساب؟ ", "Don't have an account? ")}
             <Button variant="ghost" className="min-h-0 border-0 bg-transparent p-0 text-sm text-green-dark underline-offset-4 hover:underline" onClick={() => switchTo(isSignup ? "login" : "signup")}>
-              {isSignup ? tr("تسجيل الدخول", "Sign in") : tr("أنشئ حسابًا", "Create one")}
+              {isSignup ? tr("سجّل الدخول", "Sign in") : tr("أنشئ حسابًا", "Create one")}
             </Button>
           </p>
         </div>

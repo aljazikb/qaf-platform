@@ -7,8 +7,8 @@ import PageHero from "../components/PageHero.jsx";
 
 const STATUS = {
   pending: { label: { ar: "قيد الانتظار", en: "Pending" }, chip: { ar: "⏳ قيد الانتظار", en: "⏳ Pending" }, tone: "bg-pending text-pending-fg", dot: "bg-terracotta" },
-  progress: { label: { ar: "جاري التفعيل", en: "In progress" }, chip: { ar: "🔄 جاري التفعيل", en: "🔄 In progress" }, tone: "bg-progress text-progress-fg", dot: "bg-green" },
-  success: { label: { ar: "مكتمل", en: "Completed" }, chip: { ar: "✓ مكتمل بنجاح", en: "✓ Completed" }, tone: "bg-success text-success-fg", dot: "bg-[#4f9a72]" },
+  progress: { label: { ar: "قيد التفعيل", en: "In progress" }, chip: { ar: "🔄 قيد التفعيل", en: "🔄 In progress" }, tone: "bg-progress text-progress-fg", dot: "bg-green" },
+  success: { label: { ar: "مكتمل", en: "Completed" }, chip: { ar: "✓ مكتمل", en: "✓ Completed" }, tone: "bg-success text-success-fg", dot: "bg-[#4f9a72]" },
 };
 
 const startOfToday = () => {
@@ -40,11 +40,11 @@ const DOWS = {
 const SEED_EVENTS = [
   {
     id: 1,
-    title: { ar: "موسم ورد الطائف والاستخلاص العطري", en: "Taif rose season and perfume distillation" },
+    title: { ar: "موسم ورد الطائف واستخلاص العطور", en: "Taif rose season and perfume distillation" },
     date: addDays(16),
     status: "pending",
-    tag: { ar: "مؤكد رسمياً", en: "Officially confirmed" },
-    note: { ar: "فرصة مثالية لعلامات التجميل والضيافة لربط المنتجات بالموروث المحلي.", en: "An ideal chance for beauty and hospitality brands to tie their products to local heritage." },
+    tag: { ar: "مؤكد رسميًا", en: "Officially confirmed" },
+    note: { ar: "فرصة لعلامات التجميل والضيافة لتربط منتجاتها بالموروث المحلي.", en: "A chance for beauty and hospitality brands to tie their products to local heritage." },
   },
   {
     id: 2,
@@ -52,7 +52,7 @@ const SEED_EVENTS = [
     date: addDays(28),
     status: "pending",
     tag: { ar: "فرصة تسويقية", en: "Marketing opportunity" },
-    note: { ar: "مناسبة مقترحة لقطاع الديكور والأزياء لاستلهام الأنماط المعمارية الأصيلة.", en: "A suggested occasion for interiors and fashion to draw on authentic architectural patterns." },
+    note: { ar: "مناسبة نقترحها لقطاعي الديكور والأزياء لاستلهام الأنماط المعمارية الأصيلة.", en: "A suggested occasion for interiors and fashion brands to draw on authentic architectural patterns." },
   },
   { id: 3, title: { ar: "موسم الرياض", en: "Riyadh Season" }, date: addDays(6), status: "progress", tag: { ar: "تفعيل مستمر", en: "Ongoing activation" }, note: "" },
   { id: 4, title: { ar: "موسم التمور", en: "Dates season" }, date: addDays(-9), status: "success", tag: { ar: "تفعيل مكتمل", en: "Activation completed" }, note: "" },
@@ -63,35 +63,35 @@ const INSPIRATION = [
     type: "seasonal",
     tag: { ar: "موسمي", en: "Seasonal" },
     title: { ar: "موسم ورد الطائف", en: "Taif rose season" },
-    body: { ar: "الأقرب إلى مسار LUMA لأنه يربط المنتج بلغة نباتية ومكانية مباشرة دون مناسبة وطنية عامة.", en: "The closest fit for LUMA, as it ties the product directly to botanical and place-based language without relying on a general national occasion." },
-    year: { ar: "✓ تفعيل عام 2026", en: "✓ Activated in 2026" },
+    body: { ar: "الأقرب إلى LUMA، لأنه يربط المنتج مباشرة بالنبات والمكان دون الاعتماد على مناسبة وطنية عامة.", en: "The closest fit for LUMA: it ties the product directly to the plant and the place, without relying on a general national occasion." },
+    year: { ar: "✓ فُعّل في 2026", en: "✓ Activated in 2026" },
   },
   {
     type: "yearlong",
     tag: { ar: "طوال العام", en: "All year" },
     title: { ar: "جلسة القهوة السعودية", en: "Saudi coffee gathering" },
-    body: { ar: "يناسب حملات حسية تربط الروائح والطقوس بالضيافة، لكنه أقل ارتباطاً بمجموعة الغطاء مقارنة بورد الطائف.", en: "Suits sensory campaigns that link scents and rituals to hospitality, but is less connected to the cover collection than the Taif rose." },
-    year: { ar: "✓ تفعيل عام 2025", en: "✓ Activated in 2025" },
+    body: { ar: "يناسب الحملات الحسية التي تربط الروائح والطقوس بالضيافة، لكنه أبعد عن مجموعة الغطاء من ورد الطائف.", en: "Suits sensory campaigns that link scents and rituals to hospitality, but is a weaker fit for the cover collection than the Taif rose." },
+    year: { ar: "✓ فُعّل في 2025", en: "✓ Activated in 2025" },
   },
   {
     type: "seasonal",
     tag: { ar: "موسمي · التراث", en: "Seasonal · Heritage" },
     title: { ar: "موسم التمور", en: "Dates season" },
-    body: { ar: "يفتح زاوية اللون والملمس والمنتج المحلي، ويناسب تطبيقات محددة أكثر من كونه محور حملة شاملة.", en: "Opens an angle on colour, texture and local produce, and suits specific uses better than being the core of a full campaign." },
-    year: { ar: "✓ تفعيل عام 2025", en: "✓ Activated in 2025" },
+    body: { ar: "يفتح زاوية اللون والملمس والمنتج المحلي، ويناسب استخدامات محددة أكثر من حملة كاملة.", en: "Opens an angle on colour, texture and local produce; better for specific uses than a full campaign." },
+    year: { ar: "✓ فُعّل في 2025", en: "✓ Activated in 2025" },
   },
   {
     type: "yearlong",
     tag: { ar: "طوال العام · نهاية العام", en: "All year · Year end" },
     title: { ar: "موسم الرياض", en: "Riyadh Season" },
-    body: { ar: "مناسب لتفعيل محتوى معاصر أو pop-up، إذا بقيت قصة ورد الطائف هي الرابط الابتدائي.", en: "Good for contemporary content or a pop-up, as long as the Taif rose story remains the main thread." },
+    body: { ar: "مناسب لمحتوى معاصر أو متجر مؤقت (pop-up)، بشرط أن تبقى قصة ورد الطائف هي الأساس.", en: "Good for contemporary content or a pop-up, as long as the Taif rose story stays at the centre." },
     year: { ar: "✓ تفعيل مستمر", en: "✓ Ongoing activation" },
   },
 ];
 
 const SUGGESTIONS = [
   { ar: "متى أبدأ التحضير لموسم الطائف؟", en: "When should I start preparing for the Taif season?" },
-  { ar: "اقترح فكرة طوال العام", en: "Suggest an all-year idea" },
+  { ar: "اقترح فكرة تمتد طوال العام", en: "Suggest a year-round idea" },
 ];
 
 // Mock responder – replace with a call to the AI endpoint.
@@ -99,10 +99,10 @@ const SUGGESTIONS = [
 function mockReply(q) {
   const en = q.toLowerCase();
   if (q.includes("طائف") || q.includes("ورد") || /\b(taif|roses?)\b/.test(en))
-    return { ar: "أقترح بدء التحضير قبل الموسم بثلاثة أسابيع: أسبوع للفكرة والهوية، وأسبوع للإنتاج، وأسبوع لإطلاق التشويق.", en: "I suggest starting three weeks before the season: one week for the concept and identity, one for production, and one for the teaser launch." };
+    return { ar: "أقترح أن تبدأ قبل الموسم بثلاثة أسابيع: أسبوع للفكرة والهوية، وأسبوع للإنتاج، وأسبوع للتشويق والإطلاق.", en: "I suggest starting three weeks before the season: one week for the idea and identity, one for production and one for the teaser and launch." };
   if (q.includes("طوال") || q.includes("فكرة") || /\b(all[- ]year|year[- ]round|ideas?)\b/.test(en))
-    return { ar: "جرّب ربط علامتك بجلسة القهوة السعودية كمحتوى أسبوعي ثابت يبني الارتباط الثقافي خارج المواسم.", en: "Try linking your brand to the Saudi coffee gathering as a regular weekly feature that builds a cultural connection outside the seasons." };
-  return { ar: "سأحلل هوية علامتك وأقترح الموعد الأنسب. هل تفضّل حملة موسمية أم محتوى مستمر طوال العام؟", en: "I'll analyse your brand identity and suggest the best timing. Would you prefer a seasonal campaign or content that runs all year?" };
+    return { ar: "جرّب ربط علامتك بجلسة القهوة السعودية في محتوى أسبوعي ثابت يبني الارتباط الثقافي خارج المواسم.", en: "Try linking your brand to the Saudi coffee gathering in a regular weekly post that builds a cultural connection outside the seasons." };
+  return { ar: "سأحلل هوية علامتك وأقترح أنسب موعد. تفضّل حملة موسمية أم محتوى مستمرًا طوال العام؟", en: "I'll analyse your brand identity and suggest the best timing. Do you prefer a seasonal campaign or content that runs all year?" };
 }
 
 const chipBase = "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-brand-xs border border-transparent px-3.5 py-1.5 text-xs font-bold transition";
@@ -143,10 +143,19 @@ function UpcomingCard({ event }) {
         <p className="text-[13px] text-muted">{pick(event.note)}</p>
       </div>
       <Button variant={sent ? "done" : "soft"} className="w-full sm:w-auto" disabled={sent} onClick={() => setSent(true)}>
-        {sent ? tr("تم إرسال المقترح", "Proposal sent") : tr("إرسال مقترح للحملة", "Send a campaign proposal")}
+        {sent ? tr("أُرسل المقترح", "Proposal sent") : tr("أرسل مقترح الحملة", "Send campaign proposal")}
       </Button>
     </div>
   );
+}
+
+/** Arabic count of events with the right plural form: 1 فعالية واحدة, 2 فعاليتان, 3–10 فعاليات, 11+ فعالية. */
+function arEventCount(n) {
+  if (n === 0) return "لا فعاليات";
+  if (n === 1) return "فعالية واحدة";
+  if (n === 2) return "فعاليتان";
+  if (n % 100 >= 3 && n % 100 <= 10) return `${n} فعاليات`;
+  return `${n} فعالية`;
 }
 
 export default function Calendar() {
@@ -170,8 +179,8 @@ export default function Calendar() {
       id: 0,
       who: "bot",
       text: {
-        ar: `أهلاً ${account?.name || ""}! بناءً على هوية علامتك، أقترح بدء التحضير لموسم الطائف قبل 3 أسابيع لضمان التميز.`,
-        en: `Hello ${account?.name || ""}! Based on your brand identity, I suggest preparing for the Taif season 3 weeks ahead so you stand out.`,
+        ar: `أهلًا ${account?.name || ""}، بناءً على هوية علامتك أقترح أن تبدأ التحضير لموسم الطائف قبله بثلاثة أسابيع لتسبق غيرك.`,
+        en: `Hello ${account?.name || ""}. Based on your brand identity, I suggest preparing for the Taif season three weeks ahead so you're first.`,
       },
     },
   ]);
@@ -196,7 +205,7 @@ export default function Calendar() {
       date: selected,
       status: "pending",
       tag: { ar: "حملة جديدة", en: "New campaign" },
-      note: pending.timing || { ar: `حملة ${pending.brand} من اكتشاف الأفكار.`, en: `${pending.brand} campaign from Idea discovery.` },
+      note: pending.timing || { ar: `حملة ${pending.brand} من اكتشاف الأفكار.`, en: `${pending.brand} campaign from Discover ideas.` },
     };
     const custom = [...read(KEYS.calendarEvents, []), { ...event, date: event.date.toISOString() }];
     write(KEYS.calendarEvents, custom);
@@ -237,10 +246,10 @@ export default function Calendar() {
         piece="sea"
         eyebrow={tr("التخطيط والتفعيل الثقافي", "Cultural planning and activation")}
         title={tr("التقويم الذكي", "The smart calendar")}
-        accent={tr("للحملات المستدامة", "for lasting campaigns")}
+        accent={tr("لحملات تستمر طوال العام", "for campaigns that run all year")}
         lead={tr(
-          "خطّط لحملاتك الإعلانية برؤية استراتيجية مسبقة، وتتبع مواعيد التفعيل الثقافي لتتجاوز الموسمية المحدودة إلى إلهام مستمر طوال العام.",
-          "Plan your ad campaigns strategically ahead of time and track cultural activation dates, moving beyond short-lived seasons to inspiration all year round."
+          "خطّط لحملاتك مسبقًا، وتابع مواعيد المواسم الثقافية، ليبقى إلهامك مستمرًا طوال العام لا في موسم واحد فقط.",
+          "Plan your campaigns ahead and follow cultural dates, so your inspiration runs all year, not just for one season."
         )}
       >
         {upcoming[0] && (
@@ -261,13 +270,13 @@ export default function Calendar() {
 
       {pending && (
         <Panel className="border-gold bg-[#fffaf0]" aria-labelledby="pending-title">
-          <Eyebrow>{tr("حملة بانتظار التخطيط", "Campaign awaiting planning")}</Eyebrow>
+          <Eyebrow>{tr("حملة تنتظر التخطيط", "Campaign waiting to be planned")}</Eyebrow>
           <h2 id="pending-title" className="mt-1 text-xl">{pick(pending.title)}</h2>
           <p className="mt-1 text-sm text-muted">
             {pending.brand} · {pick(pending.ideaTitle)}
             {pending.timing && <> · {tr("التوقيت المقترح:", "Suggested timing:")} {pick(pending.timing)}</>}
           </p>
-          <p className="mt-3 text-[13px] text-muted">{tr("اختر اليوم المناسب من التقويم أدناه، ثم أضف الحملة إليه.", "Pick a suitable day in the calendar below, then add the campaign to it.")}</p>
+          <p className="mt-3 text-[13px] text-muted">{tr("اختر اليوم المناسب من التقويم، ثم أضف الحملة إليه.", "Pick a day in the calendar, then add the campaign to it.")}</p>
           <div className="mt-3 flex flex-wrap gap-2.5">
             <Button onClick={addPendingToCalendar}>{tr("أضفها إلى", "Add it to")} {fmtDay.format(selected)}</Button>
             <Button
@@ -283,7 +292,7 @@ export default function Calendar() {
         </Panel>
       )}
 
-        <PanelHead id="upcoming-title" eyebrow={tr("لا تفوّت", "Don't miss")} title={tr("مواعيد ومحطات قادمة", "Upcoming dates and milestones")} />
+        <PanelHead id="upcoming-title" eyebrow={tr("لا تفوّت", "Don't miss")} title={tr("مواعيد قادمة", "Upcoming dates")} />
         <div className="grid gap-4 sm:grid-cols-2">
           {upcoming.map((e) => (
             <UpcomingCard key={e.id} event={e} />
@@ -297,7 +306,7 @@ export default function Calendar() {
           id="cal-title"
           title={tr("خريطة الفعاليات والفرص التسويقية", "Map of events and marketing opportunities")}
           action={
-            <div className="flex flex-wrap gap-2" role="group" aria-label={tr("تصفية حسب الحالة", "Filter by status")}>
+            <div className="flex flex-wrap gap-2" role="group" aria-label={tr("التصفية حسب الحالة", "Filter by status")}>
               {Object.entries(STATUS).map(([key, s]) => {
                 const on = statuses.has(key);
                 return (
@@ -337,7 +346,7 @@ export default function Calendar() {
                     key={i}
                     type="button"
                     aria-pressed={isSelected}
-                    aria-label={`${fmtDay.format(date)}${evs.length ? tr(`، ${evs.length} فعالية`, `, ${evs.length} ${evs.length === 1 ? "event" : "events"}`) : ""}`}
+                    aria-label={`${fmtDay.format(date)}${evs.length ? tr(`، ${arEventCount(evs.length)}`, `, ${evs.length} ${evs.length === 1 ? "event" : "events"}`) : ""}`}
                     onClick={() => setSelected(date)}
                     className={cx(
                       "flex aspect-[1/.9] min-w-0 cursor-pointer flex-col items-center justify-center gap-[3px] rounded-brand-xs border border-transparent text-[13px] font-semibold transition-colors hover:bg-mint-soft",
@@ -367,7 +376,7 @@ export default function Calendar() {
                   ))}
                 </ul>
               ) : (
-                <p className="text-muted">{tr("لا توجد فعاليات في هذا اليوم. اسأل المساعد عن أفضل موعد لحملتك.", "No events on this day. Ask the assistant for the best timing for your campaign.")}</p>
+                <p className="text-muted">{tr("لا فعاليات في هذا اليوم. اسأل المساعد عن أنسب موعد لحملتك.", "No events on this day. Ask the assistant for the best timing for your campaign.")}</p>
               )}
             </div>
           </div>
@@ -375,13 +384,13 @@ export default function Calendar() {
           <aside className={cx(box, "flex min-h-[380px] flex-col gap-3 p-[clamp(14px,2.5vw,20px)]")} aria-labelledby="chat-title">
             <div>
               <small className="text-xs font-bold text-terracotta">{tr("مساعد التخطيط الذكي", "Smart planning assistant")}</small>
-              <h3 id="chat-title" className="mt-0.5 text-base">{tr("ما هو الوقت الأمثل لحملتك؟", "What's the best time for your campaign?")}</h3>
+              <h3 id="chat-title" className="mt-0.5 text-base">{tr("ما أنسب وقت لحملتك؟", "What's the best time for your campaign?")}</h3>
             </div>
             <div
               ref={logRef}
               role="log"
               aria-live="polite"
-              aria-label={tr("سجل المحادثة", "Conversation log")}
+              aria-label={tr("سجل المحادثة", "Conversation history")}
               className="flex max-h-[340px] min-h-[200px] flex-1 flex-col gap-2.5 overflow-y-auto scroll-smooth rounded-brand-sm border border-line bg-white p-3.5"
             >
               {messages.map((msg) => (
@@ -440,8 +449,8 @@ export default function Calendar() {
       <Band aria-labelledby="insp-title" className="bg-white">
         <PanelHead
           id="insp-title"
-          title={tr("مكتبة الاستلهام", "Inspiration library")}
-          lead={tr("استعرض قصص النجاح السابقة وكيف تم استثمار المواسم الثقافية بوعي واحترافية.", "Explore past success stories and how cultural seasons were used thoughtfully and professionally.")}
+          title={tr("مكتبة الإلهام", "Inspiration library")}
+          lead={tr("تصفّح قصص نجاح سابقة، وكيف استثمرت العلامات المواسم الثقافية بوعي واحتراف.", "Browse past success stories and see how brands used cultural seasons thoughtfully and professionally.")}
         />
         <div className="mb-4.5 flex flex-wrap gap-2" role="group" aria-label={tr("تصفية المكتبة", "Filter the library")}>
           {[["all", tr("الكل", "All")], ["seasonal", tr("موسمي", "Seasonal")], ["yearlong", tr("طوال العام", "All year")]].map(([key, label]) => (

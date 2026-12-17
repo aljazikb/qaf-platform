@@ -12,10 +12,10 @@ const VISUALS = ["bg-[#d9eff1]", "bg-[#fdebd0]", "bg-[#fde3db]", "bg-[#e0f6f9]"]
 
 // [chip label, text added to the refine box], each an { ar, en } pair.
 const PROMPTS = [
-  [{ ar: "أكثر فخامة", en: "More premium" }, { ar: "خلّها أفخم", en: "Make it more premium" }],
-  [{ ar: "للسوشيال ميديا", en: "For social media" }, { ar: "مناسبة للسوشيال ميديا", en: "Suited to social media" }],
+  [{ ar: "أكثر فخامة", en: "More premium" }, { ar: "اجعلها أفخم", en: "Make it more premium" }],
+  [{ ar: "للتواصل الاجتماعي", en: "For social media" }, { ar: "مناسبة لمنصات التواصل الاجتماعي", en: "Suited to social media" }],
   [{ ar: "تجربة تفاعلية", en: "Interactive experience" }, { ar: "تجربة تفاعلية للعملاء", en: "An interactive customer experience" }],
-  [{ ar: "طوال العام", en: "Year-round" }, { ar: "مناسبة لحملة طوال العام", en: "Suited to a year-round campaign" }],
+  [{ ar: "طوال العام", en: "Year-round" }, { ar: "مناسبة لحملة تمتد طوال العام", en: "Suited to a year-round campaign" }],
 ];
 
 /** The canonical (stored) concept for an id, falling back to the saved copy. */
@@ -112,10 +112,10 @@ export default function Ideas() {
   const toggleSave = (concept) => {
     if (saved.some((s) => s.id === concept.id)) {
       setSaved(saved.filter((s) => s.id !== concept.id));
-      toast(tr("أزيلت من الأفكار المحفوظة", "Removed from saved ideas"));
+      toast(tr("أُزيلت من الأفكار المحفوظة", "Removed from saved ideas"));
     } else {
       setSaved([...saved, { ...concept, brand: brand.name, refine: active?.id === concept.id ? refine : "" }]);
-      toast(tr("تم حفظ الفكرة", "Idea saved"));
+      toast(tr("حُفظت الفكرة", "Idea saved"));
     }
   };
 
@@ -133,11 +133,11 @@ export default function Ideas() {
     <>
       <PageHero
         piece="palm"
-        eyebrow={tr("اكتشاف الإلهام الثقافي", "Discover cultural inspiration")}
+        eyebrow={tr("اكتشف الإلهام الثقافي", "Discover cultural inspiration")}
         title={tr("اكتشف ما يجمع", "Discover what connects")}
         accent={tr("علامتك بثقافتنا", "your brand with our culture")}
         lead={tr(
-          "أفكار تسويقية تنطلق من هوية علامتك، وتستلهم الثقافة السعودية من المنطقة اللي تختارها.",
+          "أفكار تسويقية تنطلق من هوية علامتك، وتستلهم الثقافة السعودية من المنطقة التي تختارها.",
           "Marketing ideas that start from your brand identity and draw on Saudi culture from the region you choose."
         )}
       >
@@ -149,7 +149,7 @@ export default function Ideas() {
           id="intro-title"
           eyebrow={tr("الخطوة الأولى", "Step one")}
           title={tr("اختر منطقة الإلهام", "Choose a region for inspiration")}
-          lead={tr("قاف تقترح أفكارًا من المنطقة المختارة أولًا، ثم من بقية المملكة.", "Qaf suggests ideas from the chosen region first, then from the rest of the Kingdom.")}
+          lead={tr("تقترح قاف أفكارًا من المنطقة التي تختارها أولًا، ثم من بقية المملكة.", "Qaf suggests ideas from your chosen region first, then from the rest of the Kingdom.")}
         />
         <BrandBar brand={brand} action={<EditIdentityButton />} />
         <div role="radiogroup" aria-label={tr("المنطقة الثقافية", "Cultural region")} className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -186,7 +186,7 @@ export default function Ideas() {
           >
             ✦ {tr("اكتشف ما يجمع علامتك بثقافتنا", "Discover what connects your brand with our culture")}
           </Button>
-          <span className="text-[13px] text-muted">{tr("أفكار تجمع بين هوية علامتك والثقافة السعودية", "Ideas that bring together your brand identity and Saudi culture")}</span>
+          <span className="text-[13px] text-muted">{tr("أفكار تجمع هوية علامتك بالثقافة السعودية", "Ideas that bring your brand identity and Saudi culture together")}</span>
         </div>
       </Band>
       <WaveDivider from="#ffffff" to="#fbf6ec" flip />
@@ -209,7 +209,7 @@ export default function Ideas() {
               variant="soft"
               onClick={() => {
                 generate();
-                toast(tr("تم تحديث الأفكار المقترحة", "Suggested ideas refreshed"));
+                toast(tr("إليك أفكار جديدة", "Here are new ideas"));
               }}
             >
               ↻ {tr("أفكار جديدة", "New ideas")}
@@ -242,7 +242,7 @@ export default function Ideas() {
             <div>
               <Eyebrow>{view.tag}</Eyebrow>
               <h2 id="detail-title" className="text-[27px]">{view.title}</h2>
-              <p className="text-[13px] text-muted">{tr("تصور إبداعي قابل للتطوير", "A creative concept you can develop")} · {brand.name}</p>
+              <p className="text-[13px] text-muted">{tr("تصور إبداعي يمكنك تطويره", "A creative concept you can develop")} · {brand.name}</p>
             </div>
             <Button variant="ghost" onClick={() => setActive(null)}>{tr("إغلاق التفاصيل ×", "Close details ×")}</Button>
           </div>
@@ -266,8 +266,8 @@ export default function Ideas() {
             <h3 className="text-lg">{tr("طوّر الفكرة مع قاف", "Develop the idea with Qaf")}</h3>
             <p className="text-[13px] text-muted">
               {tr(
-                "اكتب كيف تحب تطوير الفكرة بما يناسب شخصية علامتك. تُحفظ توجيهاتك لتطويرها عند ربط الذكاء الاصطناعي.",
-                "Describe how you'd like to develop the idea to fit your brand's personality. Your directions are saved for when AI is connected."
+                "اكتب كيف تريد تطوير الفكرة لتناسب شخصية علامتك. نحفظ توجيهاتك لنطبّقها عند ربط الذكاء الاصطناعي.",
+                "Describe how you'd like to develop the idea to fit your brand's personality. We'll keep your directions for when AI is connected."
               )}
             </p>
             <div className="mt-3.5 flex flex-wrap gap-2">
@@ -290,7 +290,7 @@ export default function Ideas() {
               ref={refineRef}
               aria-label={tr("توجيه تطوير الفكرة", "Direction for developing the idea")}
               className={cx(fieldInput, "my-2.5 min-h-20 resize-y")}
-              placeholder={tr("مثال: أبغى الفكرة موجهة للجيل الجديد مع الحفاظ على الهوية...", "e.g. I want the idea aimed at a younger generation while keeping the identity...")}
+              placeholder={tr("مثال: أريد الفكرة موجهة للجيل الجديد مع الحفاظ على الهوية...", "e.g. I want the idea aimed at a younger generation while keeping the identity...")}
               value={refine}
               onChange={(e) => setRefine(e.target.value)}
             />
@@ -299,10 +299,10 @@ export default function Ideas() {
               onClick={() => {
                 const text = refine.trim();
                 if (savedIds.has(active.id)) setSaved(saved.map((s) => (s.id === active.id ? { ...s, refine: text } : s)));
-                toast(tr("تم حفظ التوجيه محليًا. تطبيقه بالذكاء الاصطناعي يتطلب ربط الخدمة", "Direction saved locally. Applying it with AI requires connecting the service"));
+                toast(tr("حُفظ التوجيه في متصفحك. تطبيقه بالذكاء الاصطناعي يحتاج إلى ربط الخدمة", "Direction saved in your browser. Applying it with AI needs the service connected"));
               }}
             >
-              {tr("حفظ توجيه التطوير", "Save direction")}
+              {tr("حفظ التوجيه", "Save direction")}
             </Button>
           </div>
 
@@ -324,9 +324,9 @@ export default function Ideas() {
             </Button>
             <Button
               variant="ghost"
-              onClick={() => (savedIds.has(active.id) ? toast(tr("الفكرة محفوظة بالفعل", "This idea is already saved")) : toggleSave(active))}
+              onClick={() => (savedIds.has(active.id) ? toast(tr("الفكرة محفوظة", "This idea is already saved")) : toggleSave(active))}
             >
-              ♡ {tr("حفظ للعودة لاحقًا", "Save for later")}
+              ♡ {tr("احفظها لوقت لاحق", "Save for later")}
             </Button>
           </div>
         </Panel>
@@ -337,8 +337,8 @@ export default function Ideas() {
           id="projects-title"
           title={tr("حملاتي وأفكاري المحفوظة", "My campaigns and saved ideas")}
           lead={tr(
-            "الفكرة المحفوظة ليست حملة نشطة. يمكنك تحويلها لاحقًا إلى حملة ثم تخطيطها في التقويم.",
-            "A saved idea isn't an active campaign. You can turn it into a campaign later, then plan it in the calendar."
+            "الفكرة المحفوظة ليست حملة نشطة. يمكنك تحويلها إلى حملة متى شئت، ثم التخطيط لها في التقويم.",
+            "A saved idea isn't an active campaign. You can turn it into one whenever you like, then plan it in the calendar."
           )}
         />
         <div className="grid gap-2.5">
@@ -350,7 +350,7 @@ export default function Ideas() {
                 <strong className="text-sm">📁 {p.title}</strong>
                 <p className="text-[13px] text-muted">
                   {tr("حملة قيد الإعداد", "Campaign in preparation")} · {p.brand}
-                  {p.calendarAdded && ` · ${tr("أُرسلت للتقويم", "Sent to calendar")}`}
+                  {p.calendarAdded && ` · ${tr("أُرسلت إلى التقويم", "Sent to calendar")}`}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -361,28 +361,28 @@ export default function Ideas() {
                     sendToCalendar({ projectId: p.projectId, ideaTitle: idea?.title ?? p.ideaTitle, title: p.title, timing: idea?.timing });
                   }}
                 >
-                  {tr("إرسال للتقويم", "Send to calendar")}
+                  {tr("أرسل إلى التقويم", "Send to calendar")}
                 </Button>
-                <Button variant="ghost" onClick={() => open(p.idea)}>{tr("عرض الفكرة", "View idea")}</Button>
+                <Button variant="ghost" onClick={() => open(p.idea)}>{tr("اعرض الفكرة", "View idea")}</Button>
               </div>
             </div>
             );
           })}
 
-          {saved.length > 0 && <p className="mt-3 text-[13px] font-bold text-muted">{tr("أفكار محفوظة للعودة لاحقًا", "Ideas saved for later")}</p>}
+          {saved.length > 0 && <p className="mt-3 text-[13px] font-bold text-muted">{tr("أفكار محفوظة لوقت لاحق", "Ideas saved for later")}</p>}
           {saved.map((s) => (
             <div key={s.id} className="flex flex-wrap items-center justify-between gap-3 rounded-brand-sm border border-line px-4 py-3">
               <div>
                 <strong className="text-sm">♡ {localizeConcept(canonical(s), lang).title}</strong>
-                <p className="text-[13px] text-muted">{tr("فكرة محفوظة · لم تتحول إلى حملة بعد", "Saved idea · not yet a campaign")}</p>
+                <p className="text-[13px] text-muted">{tr("فكرة محفوظة · لم تصبح حملة بعد", "Saved idea · not a campaign yet")}</p>
               </div>
-              <Button variant="ghost" onClick={() => open(s)}>{tr("استكمال الفكرة", "Continue the idea")}</Button>
+              <Button variant="ghost" onClick={() => open(s)}>{tr("أكمل الفكرة", "Continue the idea")}</Button>
             </div>
           ))}
 
           {!projects.length && !saved.length && (
             <p className="p-2.5 text-[13px] text-muted">
-              {tr("لا توجد حملات أو أفكار محفوظة حتى الآن. اكتشف أفكارًا وابدأ رحلتك.", "No campaigns or saved ideas yet. Discover ideas and start your journey.")}
+              {tr("لا حملات ولا أفكار محفوظة بعد. اكتشف أفكارًا لتبدأ.", "No campaigns or saved ideas yet. Discover ideas to get started.")}
             </p>
           )}
         </div>
@@ -415,14 +415,14 @@ export default function Ideas() {
               },
             ]);
             dialogRef.current.close();
-            toast(tr("تم حفظ الحملة. يمكنك الآن تخطيطها في التقويم", "Campaign saved. You can now plan it in the calendar"));
+            toast(tr("حُفظت الحملة. يمكنك الآن التخطيط لها في التقويم", "Campaign saved. You can now plan it in the calendar"));
             scrollTo(projectsRef);
           }}
         >
           <Eyebrow>{tr("من فكرة إلى حملة", "From idea to campaign")}</Eyebrow>
-          <h2 id="dialog-title" className="mb-1.5 text-xl">{tr("اعتماد الفكرة", "Adopt the idea")}</h2>
+          <h2 id="dialog-title" className="mb-1.5 text-xl">{tr("اعتمد الفكرة", "Adopt the idea")}</h2>
           <p className="text-[13px] text-muted">
-            {tr("بعد الحفظ يمكنك إرسالها للتقويم لإنشاء خطة مواعيد بموافقتك.", "Once saved, you can send it to the calendar to build a schedule with your approval.")}
+            {tr("بعد الحفظ، أرسلها إلى التقويم لنبني جدول المواعيد بموافقتك.", "Once saved, send it to the calendar and we'll build a schedule with your approval.")}
           </p>
           <label className={cx(fieldLabel, "my-3")}>
             {tr("اسم الحملة", "Campaign name")}

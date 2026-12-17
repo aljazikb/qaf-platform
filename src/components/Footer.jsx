@@ -14,7 +14,7 @@ export default function Footer() {
     : [
         ["home", { ar: "الرئيسية", en: "Home" }],
         ["login", { ar: "تسجيل الدخول", en: "Sign in" }],
-        ["signup", { ar: "إنشاء حساب", en: "Create account" }],
+        ["signup", { ar: "إنشاء حساب", en: "Create an account" }],
       ];
   return (
     <footer id="site-footer" className="relative -mt-[clamp(36px,5vw,72px)] text-white print:hidden">
@@ -26,8 +26,8 @@ export default function Footer() {
             <p className="mt-4 text-xl font-bold">{tr("هويتان، وبينهما قاف", "Two identities, bridged by Qaf")}</p>
             <p className="mt-1.5 max-w-[46ch] text-sm leading-[1.9]">
               {tr(
-                "أضف هوية علامتك، واكتشف ما يجمعها بالثقافة السعودية، بأفكار مبتكرة ومستدامة طوال العام.",
-                "Add your brand identity and discover what connects it to Saudi culture, with fresh, lasting ideas all year round."
+                "أضف هوية علامتك، واكتشف ما يجمعها بالثقافة السعودية بأفكار جديدة طوال العام.",
+                "Add your brand identity and discover what links it to Saudi culture, with fresh ideas all year round."
               )}
             </p>
           </div>
@@ -50,7 +50,7 @@ export default function Footer() {
           <div className={`${column} relative h-full`}>
             <img src="assets/images/qaf-palm.svg" alt="" className="pointer-events-none absolute end-[7%] bottom-[56%] h-24 w-auto sm:h-32" />
             <p className="absolute start-[clamp(16px,4vw,32px)] bottom-2.5 text-xs text-white">
-              {tr("مشروع قاف (QAf) © 2026 · معسكر الابتكار الإعلامي", "Qaf project (QAf) © 2026 · Media Innovation Camp")}
+              {tr("مشروع قاف (Qaf) © 2026 · معسكر الابتكار الإعلامي", "Qaf project © 2026 · Media Innovation Camp")}
             </p>
           </div>
         </div>

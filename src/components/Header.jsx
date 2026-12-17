@@ -5,7 +5,7 @@ import { cx } from "./ui.jsx";
 // Labels are { ar, en } pairs; show them with pick() from useApp().
 export const LINKS = [
   ["home", { ar: "الرئيسية", en: "Home" }],
-  ["ideas", { ar: "اكتشاف الأفكار", en: "Discover ideas" }],
+  ["ideas", { ar: "اكتشف الأفكار", en: "Discover ideas" }],
   ["checker", { ar: "فحص المحتوى", en: "Content check" }],
   ["calendar", { ar: "التقويم الذكي", en: "Smart calendar" }],
 ];
@@ -152,7 +152,7 @@ export default function Header() {
     <header id="site-header" className="relative z-50 mx-auto max-w-[1360px] px-[clamp(12px,3vw,32px)] pt-3 print:hidden">
       <div ref={cardRef} className="relative z-10 rounded-brand-sm border border-line bg-white text-navy shadow-card sm:rounded-brand">
         <div className="flex min-h-14 items-center gap-x-6 gap-y-3 px-[clamp(12px,3vw,28px)] py-1.5 md:min-h-[72px] md:py-2.5">
-          <a href="#/" className="shrink-0" aria-label={tr("قاف – الصفحة الرئيسية", "Qaf – home page")}>
+          <a href="#/" className="shrink-0" aria-label={tr("قاف، الصفحة الرئيسية", "Qaf, home page")}>
             <LogoTile className="h-10 md:h-12" />
           </a>
           <nav className="hidden flex-1 md:block" aria-label={tr("التنقل الرئيسي", "Main navigation")}>
@@ -182,7 +182,7 @@ export default function Header() {
                 >
                   <span className="grid size-8 place-items-center rounded-brand-xs bg-navy text-sm text-white">{initial}</span>
                   <span className="hidden max-w-[10ch] truncate lg:inline">{account?.name}</span>
-                  <span className="lg:hidden">{tr("حسابي", "Account")}</span>
+                  <span className="lg:hidden">{tr("حسابي", "My account")}</span>
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className={cx("transition-transform", menuOpen && "rotate-180")}>
                     <path d="m6 9 6 6 6-6" />
                   </svg>
@@ -194,7 +194,7 @@ export default function Header() {
                       <span className="block truncate text-start text-xs text-muted" dir="ltr">{account?.email}</span>
                     </div>
                     <a role="menuitem" href="#/account" className="mt-1 block rounded-brand-xs px-3 py-2.5 text-sm font-semibold text-navy hover:bg-mint-soft">
-                      {tr("حسابي ومعلومات الشركة", "My account and company details")}
+                      {tr("حسابي ومعلومات شركتي", "My account and company details")}
                     </a>
                     <button
                       role="menuitem"
@@ -211,7 +211,7 @@ export default function Header() {
               <>
                 <a href="#/login" className={linkClass(page === "login")}>{tr("تسجيل الدخول", "Sign in")}</a>
                 <a href="#/signup" className="rounded-brand-xs bg-green px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-green-dark">
-                  {tr("إنشاء حساب", "Create account")}
+                  {tr("إنشاء حساب", "Create an account")}
                 </a>
               </>
             )}
@@ -220,7 +220,7 @@ export default function Header() {
           <div className="ms-auto flex items-center gap-1.5 md:hidden">
             {!signedIn && !open && (
               <a href="#/signup" className="flex h-9 items-center rounded-brand-xs bg-green px-3 text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-green-dark">
-                {tr("إنشاء حساب", "Create account")}
+                {tr("إنشاء حساب", "Create an account")}
               </a>
             )}
             <button
@@ -277,7 +277,7 @@ export default function Header() {
                       {tr("تسجيل الدخول", "Sign in")}
                     </a>
                     <a href="#/signup" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-brand-xs bg-green text-sm font-bold text-white transition-colors hover:bg-green-dark">
-                      {tr("إنشاء حساب", "Create account")}
+                      {tr("إنشاء حساب", "Create an account")}
                     </a>
                   </>
                 )}

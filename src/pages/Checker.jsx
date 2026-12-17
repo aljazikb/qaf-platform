@@ -10,39 +10,39 @@ const MAX_BYTES = 10 * 1024 * 1024;
 
 const METRICS = [
   ["88%", { ar: "التوافق مع الهوية السعودية (تجريبي)", en: "Fit with Saudi identity (demo)" }],
-  ["76%", { ar: "التوافق مع هوية الشركة (تجريبي)", en: "Fit with brand identity (demo)" }],
+  ["76%", { ar: "التوافق مع هوية علامتك (تجريبي)", en: "Fit with your brand identity (demo)" }],
   ["82%", { ar: "التوافق الإجمالي (تجريبي)", en: "Overall fit (demo)" }],
 ];
 
 const CRITERIA = [
   [{ ar: "ملاءمة الرموز والصور للسياق السعودي", en: "Symbols and imagery suit the Saudi context" }, "90%"],
   [{ ar: "ملاءمة اللغة والرسالة للجمهور المحلي", en: "Language and message suit the local audience" }, "86%"],
-  [{ ar: "اتساق الألوان والأسلوب البصري مع هوية الشركة", en: "Colours and visual style match the brand identity" }, "79%"],
-  [{ ar: "وضوح الشعار واتساق الخطوط مع دليل الشركة", en: "Logo clarity and typography match the brand guidelines" }, "73%"],
+  [{ ar: "اتساق الألوان والأسلوب البصري مع هوية علامتك", en: "Colours and visual style match your brand identity" }, "79%"],
+  [{ ar: "وضوح الشعار واتساق الخطوط مع دليل الهوية", en: "Logo clarity and fonts match your brand guidelines" }, "73%"],
 ];
 
 const RECOMMENDATIONS = [
   [
     "high",
-    { ar: "راجع استخدام الشعار والخطوط", en: "Review logo and font usage" },
-    { ar: "قارن حجم الشعار ومساحة الحماية والخطوط المستخدمة بإرشادات الهوية المعتمدة قبل نشر المحتوى.", en: "Check the logo size, clear space and fonts against the approved identity guidelines before publishing." },
+    { ar: "راجع الشعار والخطوط", en: "Review the logo and fonts" },
+    { ar: "قارن حجم الشعار ومساحته الآمنة والخطوط بدليل الهوية المعتمد قبل النشر.", en: "Check the logo size, clear space and fonts against your approved brand guidelines before publishing." },
   ],
   [
     "high",
     { ar: "تحقق من دقة المرجع الثقافي", en: "Check the cultural reference is accurate" },
-    { ar: "إذا استخدمت رموزًا أو تعبيرات سعودية، تأكد من مناسبتها للمنطقة والمناسبة والجمهور دون تعميم أو تنميط.", en: "If you use Saudi symbols or expressions, make sure they suit the region, occasion and audience, without generalising or stereotyping." },
+    { ar: "إذا استخدمت رموزًا أو تعبيرات سعودية، فتأكد أنها تناسب المنطقة والمناسبة والجمهور، دون تعميم أو تنميط.", en: "If you use Saudi symbols or expressions, make sure they suit the region, occasion and audience, without generalising or stereotyping." },
   ],
   [
     "medium",
     { ar: "حسّن الاتساق البصري", en: "Improve visual consistency" },
-    { ar: "وحّد تدرجات الألوان وتسلسل العناوين والمسافات، مع الحفاظ على شخصية العلامة التجارية.", en: "Align colour shades, heading hierarchy and spacing while keeping the brand's personality." },
+    { ar: "وحّد درجات الألوان وتدرّج العناوين والمسافات، مع الحفاظ على شخصية علامتك.", en: "Align colour shades, heading levels and spacing while keeping your brand's personality." },
   ],
 ];
 
 const HOW = [
   ["01", { ar: "ارفع المحتوى", en: "Upload your content" }, { ar: "اختر التصميم التسويقي الذي تريد مراجعته.", en: "Choose the marketing design you want reviewed." }],
-  ["02", { ar: "قارن مع الهويتين", en: "Compare with both identities" }, { ar: "مراجعة التوافق مع مرجع الهوية السعودية وهوية علامتك التجارية.", en: "We review its fit with the Saudi identity reference and your brand identity." }],
-  ["03", { ar: "استعرض النتيجة", en: "See the results" }, { ar: "تقييم توضيحي ونقاط قوة وملاحظات وتوصيات قابلة للتطبيق.", en: "A sample score, strengths, notes and practical recommendations." }],
+  ["02", { ar: "قارن مع الهويتين", en: "Compare with both identities" }, { ar: "نراجع توافقه مع مرجع الهوية السعودية ومع هوية علامتك.", en: "We check how it fits the Saudi identity reference and your brand identity." }],
+  ["03", { ar: "اطّلع على النتيجة", en: "See the results" }, { ar: "تقييم توضيحي، ونقاط قوة، وملاحظات، وتوصيات تطبّقها مباشرة.", en: "A sample score, strengths, notes and recommendations you can act on." }],
 ];
 
 /** Animated ring that fills to the score once the report appears. */
@@ -86,7 +86,7 @@ function ScanDemo() {
         </div>
         <span className="absolute inset-x-0 h-1/3 animate-scan bg-[linear-gradient(180deg,transparent,rgba(147,233,245,.6)_45%,var(--color-sky)_50%,rgba(147,233,245,.6)_55%,transparent)]" />
       </div>
-      <span className="animate-pop-in rounded-brand-xs bg-green px-3.5 py-2 text-sm font-bold text-white shadow-card [animation-delay:700ms]">{tr("✓ متوافق 88%", "✓ 88% fit")}</span>
+      <span className="animate-pop-in rounded-brand-xs bg-green px-3.5 py-2 text-sm font-bold text-white shadow-card [animation-delay:700ms]">{tr("✓ متوافق بنسبة 88%", "✓ 88% fit")}</span>
     </div>
   );
 }
@@ -122,8 +122,8 @@ export default function Checker() {
 
   const choose = (f) => {
     if (!f) return;
-    if (!TYPES.includes(f.type)) return setError(tr("الرجاء رفع صورة بصيغة PNG أو JPG أو WEBP.", "Please upload a PNG, JPG or WEBP image."));
-    if (f.size > MAX_BYTES) return setError(tr("الحد الأقصى لحجم الملف 10MB.", "The maximum file size is 10MB."));
+    if (!TYPES.includes(f.type)) return setError(tr("ارفع صورة بصيغة PNG أو JPG أو WEBP.", "Upload a PNG, JPG or WEBP image."));
+    if (f.size > MAX_BYTES) return setError(tr("حجم الملف أكبر من 10 MB. اختر ملفًا أصغر.", "The file is larger than 10 MB. Choose a smaller file."));
     setError("");
     setFile(f);
     setPreview(URL.createObjectURL(f));
@@ -147,8 +147,8 @@ export default function Checker() {
         title={tr("افحص", "Check")}
         accent={tr("محتواك.", "your content.")}
         lead={tr(
-          "ارفع تصميمك وتعرّف على مدى توافقه مع الهوية والثقافة السعودية ومع الهوية البصرية لعلامتك، واطّلع على فرص التحسين قبل النشر.",
-          "Upload your design to see how well it fits Saudi identity and culture and your brand's visual identity, and find what to improve before you publish."
+          "ارفع تصميمك لتعرف مدى توافقه مع الهوية والثقافة السعودية ومع هوية علامتك البصرية، وما يمكنك تحسينه قبل النشر.",
+          "Upload your design to see how well it fits Saudi identity and culture and your brand's visual identity, and what to improve before you publish."
         )}
       >
         <ScanDemo />
@@ -157,7 +157,7 @@ export default function Checker() {
       <Band className="bg-white print:hidden" inner="pt-6">
       <div className="grid items-start gap-[clamp(20px,4vw,48px)] md:grid-cols-[1.3fr_.8fr]">
         <Panel className="mb-0" aria-labelledby="scan-title">
-          <h2 id="scan-title" className="mb-5 text-[21px]">{tr("ابدأ فحص المحتوى", "Start a content check")}</h2>
+          <h2 id="scan-title" className="mb-5 text-[21px]">{tr("ابدأ الفحص", "Start the check")}</h2>
           <BrandBar
             brand={brand}
             action={<EditIdentityButton />}
@@ -193,10 +193,10 @@ export default function Checker() {
             ) : (
               <>
                 <div className="text-[40px] text-green" aria-hidden="true">⇧</div>
-                <strong className="text-[17px] text-navy">{tr("اسحب تصميمك هنا أو اختر ملفًا", "Drag your design here or choose a file")}</strong>
-                <p className="text-sm text-muted">{tr("ارفع منشورًا أو إعلانًا أو أي تصميم تسويقي ترغب بفحصه", "Upload a post, an ad or any marketing design you want checked")}</p>
-                <small className="text-[#8b978f]">{tr("PNG · JPG · WEBP — بحد أقصى 10MB", "PNG · JPG · WEBP — up to 10MB")}</small>
-                <Button variant="soft" className="mt-3" onClick={() => inputRef.current.click()}>{tr("اختيار تصميم", "Choose a design")}</Button>
+                <strong className="text-[17px] text-navy">{tr("اسحب تصميمك إلى هنا أو اختر ملفًا", "Drag your design here or choose a file")}</strong>
+                <p className="text-sm text-muted">{tr("منشور أو إعلان أو أي تصميم تسويقي تريد فحصه", "A post, an ad or any marketing design you want checked")}</p>
+                <small className="text-[#8b978f]">{tr("PNG · JPG · WEBP، حتى 10 MB", "PNG · JPG · WEBP, up to 10 MB")}</small>
+                <Button variant="soft" className="mt-3" onClick={() => inputRef.current.click()}>{tr("اختر تصميمًا", "Choose a design")}</Button>
               </>
             )}
           </div>
@@ -210,8 +210,8 @@ export default function Checker() {
           {error && <p className="mt-3 text-[13px] font-bold text-terracotta" role="alert">{error}</p>}
 
           <div className="mt-4.5 flex flex-wrap gap-2.5">
-            <Button size="lg" disabled={!file || status === "scanning"} onClick={() => setStatus("scanning")}>{tr("فحص المحتوى ←", "Check content →")}</Button>
-            {file && <Button size="lg" variant="soft" onClick={reset}>{tr("استبدال التصميم", "Replace design")}</Button>}
+            <Button size="lg" disabled={!file || status === "scanning"} onClick={() => setStatus("scanning")}>{tr("افحص المحتوى ←", "Check content →")}</Button>
+            {file && <Button size="lg" variant="soft" onClick={reset}>{tr("استبدل التصميم", "Replace design")}</Button>}
           </div>
           {status === "scanning" && (
             <div className="mt-4.5 flex items-center gap-2.5 text-[13px] text-green" role="status">
@@ -221,8 +221,8 @@ export default function Checker() {
           )}
           <Note>
             {tr(
-              "✦ هذا نموذج تفاعلي: النتائج توضيحية وليست تحليلًا حقيقيًا بالذكاء الاصطناعي. يمكن ربطه لاحقًا بخدمة تحليل الصور ودليل هوية الشركة ومرجع ثقافي سعودي معتمد.",
-              "✦ This is an interactive prototype: the results are examples, not a real AI analysis. It can later be connected to an image-analysis service, the company's brand guidelines and an approved Saudi cultural reference."
+              "✦ نموذج تفاعلي: النتائج أمثلة وليست تحليلًا حقيقيًا بالذكاء الاصطناعي. يمكن ربطه لاحقًا بخدمة لتحليل الصور، وبدليل هوية الشركة، وبمرجع ثقافي سعودي معتمد.",
+              "✦ Interactive prototype: the results are examples, not a real AI analysis. It can later be connected to an image-analysis service, the company's brand guidelines and an approved Saudi cultural reference."
             )}
           </Note>
         </Panel>
@@ -241,11 +241,11 @@ export default function Checker() {
             ))}
           </ol>
           <hr className="my-7 border-line" />
-          <Eyebrow>{tr("ما الذي نفحصه؟", "What do we check?")}</Eyebrow>
+          <Eyebrow>{tr("ماذا نفحص؟", "What do we check?")}</Eyebrow>
           <p className="mt-2 text-[13px] leading-[1.9] text-muted">
             {tr(
-              "الرموز والعناصر البصرية، اللغة والسياق الثقافي، الألوان والخطوط، واتساق الشعار والطابع العام للعلامة.",
-              "Symbols and visual elements, language and cultural context, colours and fonts, and the consistency of the logo and the brand's overall feel."
+              "الرموز والعناصر البصرية، واللغة والسياق الثقافي، والألوان والخطوط، واتساق الشعار وطابع العلامة العام.",
+              "Symbols and visuals, language and cultural context, colours and fonts, and the consistency of the logo and the brand's overall feel."
             )}
           </p>
         </aside>
@@ -272,8 +272,8 @@ export default function Checker() {
             <strong>{tr("الملخص التنفيذي", "Executive summary")}</strong>
             <div>
               {tr(
-                "يوضح هذا النموذج كيفية عرض مدى اتساق المحتوى مع الثقافة السعودية وهوية العلامة التجارية. النتائج أدناه أمثلة افتراضية لا تعتمد على تحليل الصورة المرفوعة؛ وتحتاج النسخة الفعلية إلى ربط بمحرك تحليل ومرجع معتمد لكل هوية.",
-                "This prototype shows how a report on content consistency with Saudi culture and the brand identity could look. The results below are sample values and are not based on the uploaded image; the real version needs an analysis engine and an approved reference for each identity."
+                "يوضح هذا النموذج كيف سيبدو تقرير توافق المحتوى مع الثقافة السعودية وهوية العلامة. النتائج أدناه أمثلة ثابتة لا تعتمد على الصورة المرفوعة، وتحتاج النسخة الفعلية إلى محرك تحليل ومرجع معتمد لكل هوية.",
+                "This prototype shows how a report on fit with Saudi culture and the brand identity could look. The results below are fixed examples, not based on the uploaded image; the real version needs an analysis engine and an approved reference for each identity."
               )}
             </div>
           </div>
@@ -288,7 +288,7 @@ export default function Checker() {
           </div>
 
           <section className="mt-6 print:break-inside-avoid">
-            <h3 className="mb-3.5 text-[17px]">{tr("تفاصيل معايير الفحص (قيم توضيحية)", "Check criteria in detail (sample values)")}</h3>
+            <h3 className="mb-3.5 text-[17px]">{tr("معايير الفحص بالتفصيل (قيم توضيحية)", "Check criteria in detail (sample values)")}</h3>
             <div className="grid gap-2.5">
               {CRITERIA.map(([label, value]) => (
                 <div key={label.ar} className={cx(softBox, "grid grid-cols-[1fr_80px] items-center gap-3 px-4 py-3")}>
@@ -304,11 +304,11 @@ export default function Checker() {
             <div className="grid gap-3.5 sm:grid-cols-2 print:grid-cols-2">
               <div className={cx(softBox, "p-4.5")}>
                 <h4 className="mb-2.5 text-sm">{tr("✓ نقاط القوة", "✓ Strengths")}</h4>
-                <p className="text-xs leading-[1.9] text-muted">{tr("مثال: أسلوب بصري واضح ورسالة مناسبة للجمهور المستهدف، مع إمكانية توظيف عناصر محلية ذات صلة.", "Example: a clear visual style and a message that suits the target audience, with room to use relevant local elements.")}</p>
+                <p className="text-xs leading-[1.9] text-muted">{tr("مثال: أسلوب بصري واضح ورسالة تناسب الجمهور المستهدف، مع مجال لتوظيف عناصر محلية مناسبة.", "Example: a clear visual style and a message that suits the target audience, with room for relevant local elements.")}</p>
               </div>
               <div className={cx(softBox, "p-4.5")}>
-                <h4 className="mb-2.5 text-sm">{tr("! ملاحظات تحتاج مراجعة", "! Points to review")}</h4>
-                <p className="text-xs leading-[1.9] text-muted">{tr("مثال: التأكد من وضوح الشعار، وتطابق الخطوط والألوان مع دليل العلامة التجارية، وتجنّب الرموز الثقافية غير الدقيقة.", "Example: make sure the logo is clear, fonts and colours match the brand guidelines, and inaccurate cultural symbols are avoided.")}</p>
+                <h4 className="mb-2.5 text-sm">{tr("! نقاط للمراجعة", "! Points to review")}</h4>
+                <p className="text-xs leading-[1.9] text-muted">{tr("مثال: تأكد من وضوح الشعار، ومن تطابق الخطوط والألوان مع دليل الهوية، وتجنّب الرموز الثقافية غير الدقيقة.", "Example: make sure the logo is clear, fonts and colours match the brand guidelines, and avoid inaccurate cultural symbols.")}</p>
               </div>
             </div>
           </section>
@@ -335,8 +335,8 @@ export default function Checker() {
 
           <Note>
             {tr(
-              "تنبيه: النسب والملاحظات والتوصيات في هذا التقرير أمثلة توضيحية ثابتة؛ لا تمثل فحصًا فعليًا للتصميم المرفوع.",
-              "Note: the scores, notes and recommendations in this report are fixed examples; they do not reflect a real check of the uploaded design."
+              "تنبيه: النسب والملاحظات والتوصيات في هذا التقرير أمثلة ثابتة، ولا تمثل فحصًا فعليًا للتصميم المرفوع.",
+              "Note: the scores, notes and recommendations in this report are fixed examples and don't reflect a real check of the uploaded design."
             )}
           </Note>
 
@@ -350,7 +350,7 @@ export default function Checker() {
                 window.print();
               }}
             >
-              {tr("تصدير التقرير PDF ↓", "Export report as PDF ↓")}
+              {tr("صدّر التقرير PDF ↓", "Export report as PDF ↓")}
             </Button>
             <Button
               size="lg"
@@ -360,13 +360,13 @@ export default function Checker() {
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             >
-              {tr("فحص تصميم آخر", "Check another design")}
+              {tr("افحص تصميمًا آخر", "Check another design")}
             </Button>
           </div>
           <p className="mt-2.5 text-xs text-muted print:hidden">
             {tr(
-              "سيُفتح مربع الطباعة؛ اختر «حفظ كملف PDF» للحصول على تقرير عربي كامل.",
-              "The print dialog will open; choose “Save as PDF” to get the full report."
+              "ستفتح نافذة الطباعة، اختر منها «حفظ بصيغة PDF» لتحصل على التقرير كاملًا.",
+              "The print window will open. Choose “Save as PDF” to get the full report."
             )}
           </p>
         </Panel>

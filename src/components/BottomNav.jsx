@@ -41,7 +41,7 @@ export default function BottomNav() {
 
   return (
     <nav
-      aria-label={tr("تنقل سريع", "Quick navigation")}
+      aria-label={tr("التنقل السريع", "Quick navigation")}
       aria-hidden={!show}
       inert={!show}
       className={cx(

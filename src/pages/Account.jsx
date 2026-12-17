@@ -10,11 +10,11 @@ const MAX_LOGO_BYTES = 400 * 1024;
 // The brand profile QAF builds on; `brand` keys feed the ideas and checker pages.
 const TEXT_FIELDS = [
   ["company", { ar: "اسم الشركة أو العلامة", en: "Company or brand name" }, { ar: "مثال: لوما", en: "e.g. LUMA" }, true],
-  ["audience", { ar: "الجمهور المستهدف", en: "Target audience" }, { ar: "مثال: نساء 25–40 في المدن الكبرى", en: "e.g. Women aged 25–40 in major cities" }],
+  ["audience", { ar: "الجمهور المستهدف", en: "Target audience" }, { ar: "مثال: نساء من 25 إلى 40 عامًا في المدن الكبرى", en: "e.g. Women aged 25 to 40 in major cities" }],
   ["website", { ar: "الموقع الإلكتروني", en: "Website" }, "example.sa"],
   ["description", { ar: "النشاط والطابع العام", en: "Business and overall character" }, { ar: "مثال: علامة عطور بهوية راقية", en: "e.g. A fragrance brand with a refined identity" }, true],
   ["personality", { ar: "شخصية العلامة", en: "Brand personality" }, { ar: "مثال: راقية، هادئة، معاصرة", en: "e.g. Refined, calm, contemporary" }, true],
-  ["style", { ar: "الأسلوب البصري", en: "Visual style" }, { ar: "مثال: بسيط وأنيق، بألوان محايدة", en: "e.g. Simple and elegant, in neutral colours" }, true],
+  ["style", { ar: "الأسلوب البصري", en: "Visual style" }, { ar: "مثال: بسيط وأنيق بألوان محايدة", en: "e.g. Simple and elegant, in neutral colours" }, true],
 ];
 const PROFILE_KEYS = ["company", "sector", "audience", "website", "description", "personality", "style", "logo", "guidelines"];
 
@@ -41,7 +41,7 @@ export default function Account() {
 
   const pickLogo = (file) => {
     if (!file) return;
-    if (file.size > MAX_LOGO_BYTES) return setLogoError(tr("حجم الشعار أكبر من 400KB. جرّب نسخة أصغر.", "The logo is larger than 400 KB. Try a smaller file."));
+    if (file.size > MAX_LOGO_BYTES) return setLogoError(tr("حجم الشعار أكبر من 400 KB. اختر ملفًا أصغر.", "The logo is larger than 400 KB. Choose a smaller file."));
     setLogoError("");
     const reader = new FileReader();
     reader.onload = () => setForm((f) => ({ ...f, logo: reader.result }));
@@ -57,7 +57,7 @@ export default function Account() {
       personality: form.personality,
       style: form.style,
     });
-    toast(tr("تم حفظ معلومات شركتك", "Your company details are saved"));
+    toast(tr("حُفظت معلومات شركتك", "Company details saved"));
   };
 
   return (
@@ -68,8 +68,8 @@ export default function Account() {
         title={tr("أهلًا،", "Hello,")}
         accent={account?.name}
         lead={tr(
-          "معلومات شركتك هنا هي الأساس اللي تبني عليه قاف الأفكار، وتفحص به تصاميمك.",
-          "Your company details are the foundation Qaf builds ideas on and checks your designs against."
+          "على معلومات شركتك تبني قاف الأفكار، وبها تفحص تصاميمك.",
+          "Qaf builds ideas on your company details and checks your designs against them."
         )}
       >
         <div className="flex items-center gap-4">
@@ -121,7 +121,7 @@ export default function Account() {
           {/* Company profile */}
           <Panel as="form" className="mb-0" onSubmit={save} aria-labelledby="company-title">
             <h2 id="company-title" className="text-[clamp(20px,2.4vw,24px)]">{tr("معلومات الشركة", "Company details")}</h2>
-            <p className="mt-1 mb-6 text-sm text-muted">{tr("تُستخدم في اكتشاف الأفكار وفحص المحتوى.", "Used in Discover ideas and Content check.")}</p>
+            <p className="mt-1 mb-6 text-sm text-muted">{tr("نستخدمها في اكتشاف الأفكار وفحص المحتوى.", "Used in Discover ideas and Content check.")}</p>
 
             <div className="mb-5 flex flex-wrap items-center gap-4">
               <label className="grid size-24 cursor-pointer place-items-center overflow-hidden rounded-brand-sm border-2 border-dashed border-[#8fc9cf] bg-[#f5fbfb] text-center transition hover:border-green">
@@ -136,7 +136,7 @@ export default function Account() {
               </label>
               <div className="text-sm">
                 <strong className="block text-navy">{tr("شعار الشركة", "Company logo")}</strong>
-                <span className="text-muted">{tr("PNG أو SVG بخلفية شفافة، حتى 400KB.", "PNG or SVG with a transparent background, up to 400 KB.")}</span>
+                <span className="text-muted">{tr("PNG أو SVG بخلفية شفافة، حتى 400 KB.", "PNG or SVG with a transparent background, up to 400 KB.")}</span>
                 {form.logo && (
                   <button type="button" className="ms-2 cursor-pointer text-xs font-bold text-terracotta" onClick={() => setForm({ ...form, logo: "" })}>
                     {tr("إزالة", "Remove")}
@@ -182,8 +182,8 @@ export default function Account() {
             </div>
             <Note>
               {tr(
-                "✦ نموذج تجريبي: المعلومات تُحفظ في متصفحك، ويتطلب تحليل دليل الهوية فعليًا ربط المنصة بخدمة ذكاء اصطناعي.",
-                "✦ Prototype: your details are saved in this browser. Actually analysing brand guidelines requires connecting the platform to an AI service."
+                "✦ نموذج تجريبي: تُحفظ المعلومات في متصفحك، ويحتاج تحليل دليل الهوية فعليًا إلى ربط المنصة بخدمة ذكاء اصطناعي.",
+                "✦ Prototype: your details are saved in this browser. Analysing brand guidelines for real needs the platform connected to an AI service."
               )}
             </Note>
             <div className="mt-5 flex flex-wrap gap-2.5">
