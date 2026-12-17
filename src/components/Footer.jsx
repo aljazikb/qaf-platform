@@ -1,5 +1,5 @@
 import { useApp } from "../AppContext.js";
-import { LINKS, LogoTile } from "./Header.jsx";
+import { LINKS, LangRow, LogoTile } from "./Header.jsx";
 import BrandWaves from "./BrandWaves.jsx";
 import { WaveDivider } from "./ui.jsx";
 
@@ -42,6 +42,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+            <LangRow className="mt-3 w-auto text-white underline-offset-4 hover:underline" />
           </nav>
         </div>
         <div className="relative h-36 sm:h-44">

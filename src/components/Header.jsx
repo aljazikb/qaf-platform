@@ -44,6 +44,26 @@ export function LangToggle({ className }) {
   );
 }
 
+/** A full-width row that switches language, named in the other language ("English" / "العربية"). */
+export function LangRow({ className }) {
+  const { lang, setLang } = useApp();
+  const next = lang === "ar" ? "en" : "ar";
+  return (
+    <button
+      type="button"
+      lang={next}
+      onClick={() => setLang(next)}
+      className={cx("flex min-h-11 w-full cursor-pointer items-center gap-2.5 text-start text-sm font-semibold", className)}
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+      </svg>
+      {next === "en" ? "English" : "العربية"}
+    </button>
+  );
+}
+
 export default function Header() {
   const { page, signedIn, account, signOut, tr, pick } = useApp();
   const initial = account?.name?.trim()?.[0] || tr("؟", "?");
@@ -51,8 +71,9 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const buttonRef = useRef(null);
+  const sheetRef = useRef(null);
 
-  // Close the mobile menu on navigation, on Escape, and when the viewport grows to desktop.
+  // Close both menus on navigation.
   useEffect(() => {
     setOpen(false);
     setMenuOpen(false);
@@ -70,30 +91,54 @@ export default function Header() {
       document.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
+
+  // Mobile sheet: focus moves in on open and stays inside (Tab wraps), Escape closes and returns focus
+  // to the menu button, the page behind doesn't scroll, and it closes when the viewport reaches desktop width.
   useEffect(() => {
     if (!open) return;
+    const sheet = sheetRef.current;
+    const focusables = () => [buttonRef.current, ...(sheet?.querySelectorAll("a[href], button:not([disabled])") || [])].filter(Boolean);
+    focusables()[1]?.focus();
+    const close = () => {
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
     const onKey = (e) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        buttonRef.current?.focus();
+      if (e.key === "Escape") return close();
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
-    const mq = window.matchMedia("(min-width: 900px)");
+    const mq = window.matchMedia("(min-width: 768px)");
     const onMq = (e) => e.matches && setOpen(false);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKey);
     mq.addEventListener("change", onMq);
     return () => {
+      document.body.style.overflow = overflow;
       document.removeEventListener("keydown", onKey);
       mq.removeEventListener("change", onMq);
     };
   }, [open]);
 
+  // Visitors get home (the tools need an account); signed-in users get the tools.
+  const sheetLinks = signedIn ? visibleLinks(true) : LINKS.slice(0, 1);
+
   return (
     <header id="site-header" className="relative z-50 mx-auto max-w-[1360px] px-[clamp(12px,3vw,32px)] pt-3 print:hidden">
-      <div className="rounded-brand-sm border border-line bg-white text-navy shadow-card sm:rounded-brand">
-        <div className="flex min-h-[72px] items-center gap-x-6 gap-y-3 px-[clamp(14px,3vw,28px)] py-2.5">
+      <div className="relative z-10 rounded-brand-sm border border-line bg-white text-navy shadow-card sm:rounded-brand">
+        <div className="flex min-h-14 items-center gap-x-6 gap-y-3 px-[clamp(12px,3vw,28px)] py-1.5 md:min-h-[72px] md:py-2.5">
           <a href="#/" className="shrink-0" aria-label={tr("قاف – الصفحة الرئيسية", "Qaf – home page")}>
-            <LogoTile />
+            <LogoTile className="h-10 md:h-12" />
           </a>
           <nav className="hidden flex-1 md:block" aria-label={tr("التنقل الرئيسي", "Main navigation")}>
             <ul className="flex justify-center gap-1">
@@ -156,52 +201,69 @@ export default function Header() {
               </>
             )}
           </div>
-          {signedIn ? (
-            <div className="ms-auto flex items-center gap-2 md:hidden">
-            <LangToggle />
+          {/* Mobile (under 768px): logo at the start; a small Create account button and the menu button at the end. */}
+          <div className="ms-auto flex items-center gap-1.5 md:hidden">
+            {!signedIn && (
+              <a href="#/signup" className="flex h-9 items-center rounded-brand-xs bg-green px-3 text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-green-dark">
+                {tr("إنشاء حساب", "Create account")}
+              </a>
+            )}
             <button
               ref={buttonRef}
               type="button"
-              className="grid size-[42px] cursor-pointer place-items-center rounded-brand-xs border border-line text-navy transition-colors hover:border-green hover:bg-mint md:hidden"
+              className="grid size-11 cursor-pointer place-items-center rounded-brand-xs text-navy transition-colors hover:bg-mint-soft"
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? tr("إغلاق القائمة", "Close menu") : tr("فتح القائمة", "Open menu")}
               onClick={() => setOpen((o) => !o)}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <path d="M4 7h16M4 12h16M4 17h16" />
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
               </svg>
             </button>
-            </div>
-          ) : (
-            // Visitors only have two actions, so show them directly instead of behind a menu.
-            <div className="ms-auto flex items-center gap-1 md:hidden">
-              <LangToggle className="me-1 h-10 min-w-10 px-2 text-[13px]" />
-              <a href="#/login" className={cx(linkClass(page === "login"), "px-2.5 text-[13px] whitespace-nowrap")}>{tr("تسجيل الدخول", "Sign in")}</a>
-              <a href="#/signup" className="rounded-brand-xs bg-green px-3 py-2.5 text-[13px] font-bold whitespace-nowrap text-white transition-colors hover:bg-green-dark">
-                {tr("إنشاء حساب", "Create account")}
-              </a>
-            </div>
-          )}
+          </div>
         </div>
-        {signedIn && (
-          <nav id="mobile-nav" aria-label={tr("القائمة للجوال", "Mobile menu")} hidden={!open} className="border-t border-line px-[clamp(14px,3vw,28px)] pt-2 pb-4 md:hidden">
-            {visibleLinks(signedIn).map(([id, label]) => (
-              <a key={id} href={`#/${id}`} aria-current={page === id ? "page" : undefined} className={cx(linkClass(page === id), "py-3")}>
+      </div>
+      {open && <div className="fixed inset-0 z-0 bg-navy/30 md:hidden" aria-hidden="true" onClick={() => setOpen(false)} />}
+      <nav
+        id="mobile-nav"
+        ref={sheetRef}
+        aria-label={tr("القائمة", "Menu")}
+        hidden={!open}
+        className="absolute inset-x-0 top-0 z-[5] max-h-dvh overflow-y-auto rounded-b-[22px] border-b border-line bg-white px-[clamp(16px,4vw,28px)] pt-[84px] pb-5 shadow-hover md:hidden"
+      >
+        <ul>
+          {sheetLinks.map(([id, label]) => (
+            <li key={id}>
+              <a href={`#/${id}`} aria-current={page === id ? "page" : undefined} className={cx(linkClass(page === id), "py-3 text-base")}>
                 {pick(label)}
               </a>
-            ))}
-            <div className="mt-2 border-t border-line pt-2">
-              <a href="#/account" aria-current={page === "account" ? "page" : undefined} className={cx(linkClass(page === "account"), "py-3")}>
-                {tr("حسابي", "My account")} · {account?.name}
-              </a>
-              <button type="button" onClick={signOut} className={cx(linkClass(false), "w-full cursor-pointer py-3 text-start text-terracotta")}>
-                {tr("تسجيل الخروج", "Sign out")}
-              </button>
-            </div>
-          </nav>
+            </li>
+          ))}
+        </ul>
+        {signedIn ? (
+          <div className="mt-2 border-t border-line pt-2">
+            <a href="#/account" aria-current={page === "account" ? "page" : undefined} className={cx(linkClass(page === "account"), "py-3 text-base")}>
+              {tr("حسابي", "My account")} · {account?.name}
+            </a>
+            <button type="button" onClick={signOut} className={cx(linkClass(false), "w-full cursor-pointer py-3 text-start text-base text-terracotta")}>
+              {tr("تسجيل الخروج", "Sign out")}
+            </button>
+          </div>
+        ) : (
+          <div className="mt-4 grid gap-2.5">
+            <a href="#/login" className="flex h-12 items-center justify-center rounded-brand-xs border-[1.5px] border-green text-base font-bold text-green-dark transition-colors hover:bg-mint-soft">
+              {tr("تسجيل الدخول", "Sign in")}
+            </a>
+            <a href="#/signup" className="flex h-12 items-center justify-center rounded-brand-xs bg-green text-base font-bold text-white transition-colors hover:bg-green-dark">
+              {tr("إنشاء حساب", "Create account")}
+            </a>
+          </div>
         )}
-      </div>
+        <div className="mt-4 border-t border-line pt-2">
+          <LangRow className="rounded-brand-xs px-3.5 text-navy hover:bg-mint-soft" />
+        </div>
+      </nav>
     </header>
   );
 }
