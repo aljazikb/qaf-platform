@@ -203,7 +203,7 @@ export default function Header() {
           </div>
           {/* Mobile (under 768px): logo at the start; a small Create account button and the menu button at the end. */}
           <div className="ms-auto flex items-center gap-1.5 md:hidden">
-            {!signedIn && (
+            {!signedIn && !open && (
               <a href="#/signup" className="flex h-9 items-center rounded-brand-xs bg-green px-3 text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-green-dark">
                 {tr("إنشاء حساب", "Create account")}
               </a>
