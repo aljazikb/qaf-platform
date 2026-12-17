@@ -76,11 +76,9 @@ export default function Header() {
   // The sheet stays mounted for its closing fade (150ms); `shown` drives the transition.
   const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(false);
-  const [sheetTop, setSheetTop] = useState(68);
 
   useEffect(() => {
     if (open) {
-      setSheetTop(Math.round(cardRef.current?.getBoundingClientRect().bottom ?? 68));
       setMounted(true);
       const id = requestAnimationFrame(() => requestAnimationFrame(() => setShown(true)));
       return () => cancelAnimationFrame(id);
@@ -240,60 +238,65 @@ export default function Header() {
             </button>
           </div>
         </div>
-      </div>
-      <nav
-        id="mobile-nav"
-        ref={sheetRef}
-        aria-label={tr("القائمة", "Menu")}
-        hidden={!mounted}
-        style={{ top: sheetTop, height: `calc(100dvh - ${sheetTop}px)` }}
-        className={cx(
-          "fixed inset-x-0 z-[5] flex flex-col overflow-y-auto bg-white px-6 pt-4 pb-[max(16px,env(safe-area-inset-bottom))] md:hidden",
-          "transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none",
-          shown ? "translate-y-0 opacity-100 duration-200" : "-translate-y-2 opacity-0"
-        )}
-      >
-        <ul className="divide-y divide-[#E5E7EB]">
-          {[...sheetLinks, ...(signedIn ? [["account", { ar: `حسابي · ${account?.name ?? ""}`, en: `My account · ${account?.name ?? ""}` }]] : [])].map(([id, label]) => (
-            <li key={id}>
-              <a
-                href={`#/${id}`}
-                aria-current={page === id ? "page" : undefined}
-                onClick={() => setOpen(false)}
-                className={cx(
-                  "relative flex h-14 items-center ps-4 text-[18px] text-navy",
-                  page === id && "font-semibold text-[#3E7F8B] before:absolute before:inset-y-3 before:start-0 before:w-[3px] before:rounded-full before:bg-[#3E7F8B]"
+        {/* Mobile menu: drops down from this card, as tall as its content. */}
+        <div
+          hidden={!mounted}
+          className={cx(
+            "grid transition-[grid-template-rows,opacity] duration-150 ease-out motion-reduce:transition-none md:hidden",
+            shown ? "grid-rows-[1fr] opacity-100 duration-200" : "grid-rows-[0fr] opacity-0"
+          )}
+        >
+          <div className="overflow-hidden">
+            <nav id="mobile-nav" ref={sheetRef} aria-label={tr("القائمة", "Menu")} className="border-t border-[#E5E7EB] p-4">
+              <ul className="divide-y divide-[#E5E7EB]">
+                {[...sheetLinks, ...(signedIn ? [["account", { ar: `حسابي · ${account?.name ?? ""}`, en: `My account · ${account?.name ?? ""}` }]] : [])].map(([id, label]) => (
+                  <li key={id}>
+                    <a
+                      href={`#/${id}`}
+                      aria-current={page === id ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                      className={cx("flex h-12 items-center text-base text-navy", page === id && "font-semibold text-[#3E7F8B]")}
+                    >
+                      {pick(label)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                {signedIn ? (
+                  <button
+                    type="button"
+                    onClick={signOut}
+                    className="col-span-2 flex h-11 cursor-pointer items-center justify-center rounded-brand-xs border-[1.5px] border-terracotta text-sm font-bold text-terracotta transition-colors hover:bg-[#fdf1ec]"
+                  >
+                    {tr("تسجيل الخروج", "Sign out")}
+                  </button>
+                ) : (
+                  <>
+                    <a href="#/login" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-brand-xs border-[1.5px] border-green text-sm font-bold text-green-dark transition-colors hover:bg-mint-soft">
+                      {tr("تسجيل الدخول", "Sign in")}
+                    </a>
+                    <a href="#/signup" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-brand-xs bg-green text-sm font-bold text-white transition-colors hover:bg-green-dark">
+                      {tr("إنشاء حساب", "Create account")}
+                    </a>
+                  </>
                 )}
-              >
-                {pick(label)}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto pt-6">
-          <div className="grid gap-3">
-            {signedIn ? (
-              <button
-                type="button"
-                onClick={signOut}
-                className="flex h-12 w-full cursor-pointer items-center justify-center rounded-brand-xs border-[1.5px] border-terracotta text-base font-bold text-terracotta transition-colors hover:bg-[#fdf1ec]"
-              >
-                {tr("تسجيل الخروج", "Sign out")}
-              </button>
-            ) : (
-              <>
-                <a href="#/login" onClick={() => setOpen(false)} className="flex h-12 items-center justify-center rounded-brand-xs border-[1.5px] border-green text-base font-bold text-green-dark transition-colors hover:bg-mint-soft">
-                  {tr("تسجيل الدخول", "Sign in")}
-                </a>
-                <a href="#/signup" onClick={() => setOpen(false)} className="flex h-12 items-center justify-center rounded-brand-xs bg-green text-base font-bold text-white transition-colors hover:bg-green-dark">
-                  {tr("إنشاء حساب", "Create account")}
-                </a>
-              </>
-            )}
+              </div>
+              <LangRow className="mx-auto mt-3 w-auto justify-center gap-1.5 text-sm font-medium text-muted [&_svg]:size-4" />
+            </nav>
           </div>
-          <LangRow className="mt-4 w-auto justify-center gap-1.5 text-sm font-medium text-muted [&_svg]:size-4 mx-auto" />
         </div>
-      </nav>
+      </div>
+      {mounted && (
+        <div
+          aria-hidden="true"
+          onClick={() => setOpen(false)}
+          className={cx(
+            "fixed inset-0 z-0 bg-black/40 backdrop-blur-[4px] transition-opacity duration-150 ease-out motion-reduce:transition-none md:hidden",
+            shown ? "opacity-100 duration-200" : "opacity-0"
+          )}
+        />
+      )}
     </header>
   );
 }
