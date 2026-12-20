@@ -24,22 +24,42 @@ export function LogoTile({ className }) {
   return <img src="assets/images/qaf-logo.svg" alt="" className={cx("block h-12 w-auto", className)} />;
 }
 
-/** Switches between Arabic and English; it names the other language in that language. */
-export function LangToggle({ className }) {
+const Globe = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="shrink-0">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+  </svg>
+);
+
+/**
+ * Header language switch, always visible: a globe and the other language named in that language.
+ * `compact` always shows the short label ("EN" / "ع"); otherwise the full name shows from lg up.
+ */
+export function LangToggle({ compact = false, className }) {
   const { lang, setLang } = useApp();
   const next = lang === "ar" ? "en" : "ar";
+  const short = next === "en" ? "EN" : "ع";
+  const full = next === "en" ? "English" : "العربية";
   return (
     <button
       type="button"
-      lang={next}
       onClick={() => setLang(next)}
-      aria-label={next === "en" ? "Switch to English" : "التبديل إلى العربية"}
+      aria-label={next === "en" ? "English version" : "النسخة العربية"}
       className={cx(
-        "grid h-[42px] min-w-[42px] cursor-pointer place-items-center rounded-brand-xs border border-line px-2.5 text-sm font-bold text-navy transition-colors hover:border-green hover:bg-mint-soft",
+        "flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-brand-xs border-[1.5px] border-green bg-mint-soft px-2.5 text-sm font-bold whitespace-nowrap text-green-dark transition-colors hover:bg-mint",
         className
       )}
     >
-      {next === "en" ? "EN" : "ع"}
+      <Globe />
+      {compact ? (
+        <span lang={next}>{short}</span>
+      ) : (
+        <>
+          {/* Short label at tablet widths where the header is tight; the full name from lg up. */}
+          <span lang={next} className="lg:hidden">{short}</span>
+          <span lang={next} className="hidden lg:inline">{full}</span>
+        </>
+      )}
     </button>
   );
 }
@@ -55,10 +75,7 @@ export function LangRow({ className }) {
       onClick={() => setLang(next)}
       className={cx("flex min-h-11 w-full cursor-pointer items-center gap-2.5 text-start text-sm font-semibold", className)}
     >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
-      </svg>
+      <Globe size={20} />
       {next === "en" ? "English" : "العربية"}
     </button>
   );
@@ -216,13 +233,14 @@ export default function Header() {
               </>
             )}
           </div>
-          {/* Mobile (under 768px): logo at the start; a small Try Qaf button and the menu button at the end. */}
+          {/* Mobile (under 768px): logo at the start; Try Qaf, the language switch and the menu button at the end. */}
           <div className="ms-auto flex items-center gap-1.5 md:hidden">
             {!signedIn && !open && (
               <a href="#/login" className="flex h-9 items-center rounded-brand-xs bg-green px-3 text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-green-dark">
                 {tr("جرّب قاف", "Try Qaf")}
               </a>
             )}
+            <LangToggle compact />
             <button
               ref={buttonRef}
               type="button"
