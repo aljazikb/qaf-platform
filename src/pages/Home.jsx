@@ -60,9 +60,9 @@ export default function Home() {
         </div>
       </Band>
 
-      {/* Trust first: partner logos right under the hero */}
+      {/* Target collaborator logos right under the hero */}
       <Band aria-labelledby="partners-title" className="bg-white">
-        <PanelHead id="partners-title" title={tr("شركاؤنا", "Our partners")} lead={tr("الجهات التي نعمل معها.", "The organisations we work with.")} className="justify-center text-center" />
+        <PanelHead id="partners-title" title={tr("جهات مستهدفة للتعاون", "Target collaborators")} lead={tr("جهات نتطلع إلى التعاون معها.", "Organisations we aim to collaborate with.")} className="justify-center text-center" />
         {/* Marquee: two identical copies slide by half the track width for a seamless loop */}
         <div dir="ltr" className="group/marquee -mx-2 overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
           <div className="flex w-max animate-marquee group-hover/marquee:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none">
