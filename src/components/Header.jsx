@@ -46,7 +46,9 @@ export function LangToggle({ compact = false, className }) {
       onClick={() => setLang(next)}
       aria-label={next === "en" ? "English version" : "النسخة العربية"}
       className={cx(
-        "flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-brand-xs border-[1.5px] border-green bg-mint-soft px-2.5 text-sm font-bold whitespace-nowrap text-green-dark transition-colors hover:bg-mint",
+        "relative flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-brand-xs border-[1.5px] border-green bg-mint-soft px-2.5 text-sm font-bold whitespace-nowrap text-green-dark transition-colors hover:bg-mint",
+        // Compact: matches the 36px Try Qaf button, with an invisible edge that keeps the tap target at 44px.
+        compact ? "h-9 min-w-9 before:absolute before:-inset-1 before:content-['']" : "h-11 min-w-11",
         className
       )}
     >
